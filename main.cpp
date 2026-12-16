@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
+#include <cctype>
 
 int main()
 {
@@ -12,15 +13,14 @@ int main()
     initBoard();
     spawnPiece();
     while (!gameOver){
-        if (kbhit()){
-            char c = getch();
-            if (c == 'a' && canMove(-1,0)) x--;
-            if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 'x' && canMove( 0,1)) { y++; addDropScore(1, false); }
-            if (c == 'w') tryRotate();
-            if (c == ' ') addDropScore(hardDrop(), true);
-            if (c == 'q') break;
-        }
+        int c = readKey();
+        if (c >= 0 && c < 256) c = tolower(c);   // A/D/W work with Caps Lock on
+        if ((c == 'a' || c == KEY_LEFT)  && canMove(-1,0)) x--;
+        if ((c == 'd' || c == KEY_RIGHT) && canMove( 1,0)) x++;
+        if ((c == 'x' || c == 's' || c == KEY_DOWN) && canMove(0,1)) { y++; addDropScore(1, false); }
+        if (c == 'w' || c == KEY_UP) tryRotate();
+        if (c == ' ') addDropScore(hardDrop(), true);
+        if (c == 'q') break;
         if (canMove(0,1)) y++;
         else{
             block2Board();          // lock the piece into the board
