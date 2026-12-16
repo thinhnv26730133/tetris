@@ -1,8 +1,12 @@
 #include "game.h"
+#include <fstream>
 
 int score = 0;
 int level = 1;
 int lines = 0;
+int highScore = 0;
+
+static const char *HIGHSCORE_FILE = "highscore.txt";
 
 static const int LINES_PER_LEVEL = 10;
 
@@ -19,4 +23,11 @@ void addLineScore(int cleared){
 // Drop bonus: 1 point per row for a soft drop, 2 per row for a hard drop.
 void addDropScore(int rows, bool hard){
     score += rows * (hard ? 2 : 1);
+}
+
+// Read the best score from highscore.txt. A missing or broken file means 0.
+void loadHighScore(){
+    std::ifstream f(HIGHSCORE_FILE);
+    int v;
+    if (f >> v && v > 0) highScore = v;
 }

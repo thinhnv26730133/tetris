@@ -12,6 +12,7 @@ extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
 extern int nextB;              // index of the piece that comes next
 extern int score, level, lines;  // see score.cpp
+extern int highScore;            // best score, kept in highscore.txt
 extern bool gameOver;           // set when a new piece has no room
 extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
 extern char blocks[PIECES][4][4];       // working copy; rotation changes this
@@ -33,6 +34,7 @@ int hardDrop();                // drop until it lands; returns rows fallen
 // score.cpp
 void addLineScore(int cleared); // points for 1-4 lines, times level
 void addDropScore(int rows, bool hard); // 1 point per row soft, 2 per row hard
+void loadHighScore();          // read highscore.txt
 
 // render.cpp
 void draw();

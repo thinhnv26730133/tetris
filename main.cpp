@@ -8,6 +8,7 @@ int main()
 {
     srand(time(0));
     rawMode(true);
+    loadHighScore();
     initBoard();
     spawnPiece();
     while (!gameOver){
