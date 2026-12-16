@@ -75,8 +75,14 @@ int main()
     showCursor(false);
     clearScreen();                   // once; draw() overwrites in place
     loadHighScore();
+
+    // Wait on the start screen for any key; q quits straight away.
+    drawStartScreen();
+    int first;
+    while ((first = readKey()) == KEY_NONE) sleepMs(TICK_MS);
+    bool quit = (first == 'q' || first == 'Q');
+
     resetGame();
-    bool quit = false;
     while (!quit){
         // Handle every key that arrived since the last tick.
         for (int c = readKey(); c != KEY_NONE; c = readKey())

@@ -48,3 +48,4 @@ void saveHighScore();          // write highscore.txt if score beat it
 
 // render.cpp
 void draw();
+void drawStartScreen();        // shown until the first key press

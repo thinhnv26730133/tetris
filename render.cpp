@@ -113,3 +113,26 @@ void draw(){
 
     cout << out << flush;
 }
+
+// Screen shown before the first game: empty field, best score and a prompt.
+void drawStartScreen(){
+    string message[H];
+    message[H/2 - 3] = "READY?";
+    message[H/2 - 1] = "best " + to_string(highScore);
+    message[H/2 + 1] = "press any key";
+    message[H/2 + 2] = "to start";
+
+    string out = "\033[H";
+    for (int i = 0 ; i < H ; i++) {
+        if (i == 0 || i == H-1)
+            for (int j = 0 ; j < W ; j++) out += cell('#');
+        else
+            out += textRow(message[i], true);
+        out += "\033[K\n";
+    }
+    out += "\033[K\n";
+    out += "\033[90ma/d move  w rotate  s down  space drop  c hold  p pause  q quit";
+    out += RESET;
+    out += "\033[K\n\033[J";
+    cout << out << flush;
+}
