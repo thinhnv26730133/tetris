@@ -17,7 +17,8 @@ No `make`? `g++ *.cpp -o tetris` works everywhere. Windows needs Windows 10 or l
 |---|---|
 | `a` / `d` or ←/→ | Move left / right |
 | `s`, `x` or ↓ | Move down |
-| `w` or ↑ | Rotate |
+| `w` or ↑ | Rotate clockwise |
+| `z` | Rotate counterclockwise |
 | Space | Hard drop |
 | `c` | Hold piece |
 | `p` | Pause / resume |
@@ -27,7 +28,7 @@ No `make`? `g++ *.cpp -o tetris` works everywhere. Windows needs Windows 10 or l
 ## Features
 
 - 10 x 20 field, 7 pieces, each in its own color
-- Rotation with wall kicks
+- Rotation follows the [Super Rotation System](https://tetris.wiki/SRS). Near a wall, the floor or a stack, the game tries the allowed offsets in order. If all are blocked, the piece stays in place.
 - Ghost piece showing where the piece will land
 - Next piece preview and hold
 - 7-bag randomizer: every piece appears once in each group of 7

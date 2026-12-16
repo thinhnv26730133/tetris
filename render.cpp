@@ -10,7 +10,7 @@ static const char GHOST = '.';
 
 // Key help printed under the board, in grey.
 static const string CONTROLS =
-    string("\033[90m") + "a/d move  w rotate  s down  space drop  c hold  p pause  q quit" + RESET;   // marks ghost cells in the view grid
+    string("\033[90m") + "a/d move  w/up rotate CW  z rotate CCW  s down  space drop  c hold  p pause  q quit" + RESET;   // marks ghost cells in the view grid
 
 // ANSI color for each piece letter. L uses a 256-color orange.
 static const char *colorOf(char c){
