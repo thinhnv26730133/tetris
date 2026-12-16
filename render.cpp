@@ -78,7 +78,7 @@ void draw(){
         }
     }
 
-    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES, BEST
+    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES, BEST va NEXT
     string side[H];
     side[1] = "SCORE";
     side[2] = to_string(score);
@@ -92,6 +92,14 @@ void draw(){
         best = score;
     }
     side[11] = to_string(best);
+    side[13] = "NEXT";
+    if (nextB >= 0 && nextB < PIECES) {
+        for (int r = 0; r < 4; r++) {
+            for (int j = 0; j < 4; j++) {
+                side[14 + r] += cell(blocks[nextB][r][j]);
+            }
+        }
+    }
 
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
