@@ -1,7 +1,8 @@
 #include "game.h"
 #include <cstdlib>
+#include <cstring>
 
-char blocks[PIECES][4][4] ={
+const char shapes[PIECES][4][4] ={
         {{' ',' ',' ',' '},
          {'I','I','I','I'},
          {' ',' ',' ',' '},
@@ -32,10 +33,13 @@ char blocks[PIECES][4][4] ={
          {' ',' ',' ',' '}}
 };
 
+char blocks[PIECES][4][4];
+
 bool spawnPiece(){
     x = 5;
     y = 1;
     b = rand() % PIECES;
+    std::memcpy(blocks[b], shapes[b], sizeof blocks[b]);
     return canMove(0, 0);
 }
 
