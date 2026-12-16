@@ -26,6 +26,7 @@ void block2Board();            // lock the current piece into board
 int removeLine();              // clear full lines; returns how many
 
 // piece.cpp
+void resetBag();               // start a new bag and a new next piece
 int nextFromBag();             // next piece from the shuffled 7-bag
 bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
@@ -33,6 +34,7 @@ bool tryRotate();              // rotate if there is room; false if blocked
 int hardDrop();                // drop until it lands; returns rows fallen
 
 // score.cpp
+void resetScore();             // score 0, level 1, lines 0
 void addLineScore(int cleared); // points for 1-4 lines, times level
 void addDropScore(int rows, bool hard); // 1 point per row soft, 2 per row hard
 int fallDelayMs();             // gravity delay for the current level

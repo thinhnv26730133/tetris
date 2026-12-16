@@ -8,6 +8,12 @@ int highScore = 0;
 
 static const char *HIGHSCORE_FILE = "highscore.txt";
 
+void resetScore(){
+    score = 0;
+    level = 1;
+    lines = 0;
+}
+
 static const int LINES_PER_LEVEL = 10;
 
 // Points for clearing 1, 2, 3 or 4 lines at once, before the level bonus.

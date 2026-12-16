@@ -24,6 +24,17 @@ static void lockPiece(){
     }
 }
 
+// Start a fresh game: empty board, zero score, new bag of pieces.
+static void resetGame(){
+    initBoard();
+    resetScore();
+    resetBag();
+    gameOver = false;
+    paused = false;
+    fallTimer = 0;
+    spawnPiece();
+}
+
 // Apply one key press. Returns false when the player quits.
 static bool handleKey(int c){
     if (c >= 0 && c < 256) c = tolower(c);   // A/D/W work with Caps Lock on
@@ -47,8 +58,7 @@ int main()
     srand(time(0));
     rawMode(true);
     loadHighScore();
-    initBoard();
-    spawnPiece();
+    resetGame();
     bool quit = false;
     while (!gameOver && !quit){
         // Handle every key that arrived since the last tick.

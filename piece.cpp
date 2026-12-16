@@ -43,6 +43,12 @@ static int bag[PIECES];
 static int bagPos = PIECES;   // PIECES = bag is empty
 int nextB = -1;               // piece after the current one; -1 = not dealt yet
 
+// Empty the bag and forget the next piece, for a new game.
+void resetBag(){
+    bagPos = PIECES;
+    nextB = -1;
+}
+
 int nextFromBag(){
     if (bagPos >= PIECES){
         for (int i = 0; i < PIECES; i++) bag[i] = i;
