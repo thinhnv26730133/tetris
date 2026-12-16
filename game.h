@@ -12,6 +12,8 @@ extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
 extern bool gameOver;           // set when a new piece has no room
 extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
+extern bool paused;             // true while the game is paused (main.cpp)
+extern bool clearing;           // true during the line-clear flash (main.cpp)
 
 // board.cpp
 void initBoard();
