@@ -7,6 +7,7 @@
 extern char board[H][W];
 extern int x, y;
 extern int b;
+extern int score, level, lines;
 extern bool gameOver;
 extern char blocks[PIECES][4][4];
 extern bool paused;
@@ -16,8 +17,11 @@ void initBoard();
 bool canMove(int dx, int dy);
 void block2Board();
 void boardDelBlock();
-void removeLine();
+int removeLine();
 
 bool spawnPiece();
+
+void addLineScore(int cleared);
+void addDropScore(int rows, bool hard);
 
 void draw();

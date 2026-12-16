@@ -7,9 +7,6 @@ using namespace std;
 
 // Khai bao tam cac bien trang thai giao dien cho den khi ghep module
 static int nextB = 0;
-static int score = 0;
-static int level = 1;
-static int lines = 0;
 static int highScore = 0;
 
 static const char *RESET = "\033[0m";

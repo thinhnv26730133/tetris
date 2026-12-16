@@ -1,5 +1,4 @@
 #include "game.h"
-#include "platform.h"
 
 char board[H][W] = {};
 int x, y, b;
@@ -34,7 +33,8 @@ void initBoard(){
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
-void removeLine(){
+int removeLine(){
+    int cleared = 0;
     for (int i = H-2 ; i > 0 ; i-- ){
         int j;
         for (j = 1 ; j < W-1 ; j++)
@@ -46,8 +46,8 @@ void removeLine(){
             for (int jj = 1; jj < W-1; jj++)
                 board[1][jj] = ' ';
             i++;
-            draw();
-            sleepMs(200);
+            cleared++;
         }
     }
+    return cleared;
 }
