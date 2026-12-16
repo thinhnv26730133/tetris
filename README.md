@@ -15,6 +15,8 @@ Console Tetris-style game in C++. Runs on Windows, macOS and Linux.
 |---|---|
 | `a` / `d` | Move left / right |
 | `x` | Move down |
+| `w` | Rotate |
+| Space | Hard drop |
 | `q` | Quit |
 
 ## Code layout
