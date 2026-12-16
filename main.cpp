@@ -24,7 +24,9 @@ int main()
         if (canMove(0,1)) y++;
         else{
             block2Board();
-            if (removeLine() > 0) {
+            int cleared = removeLine();
+            addLineScore(cleared);
+            if (cleared > 0) {
                 draw();
                 sleepMs(200);
             }

@@ -10,6 +10,7 @@
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
+extern int score, level, lines;  // see score.cpp
 extern bool gameOver;           // set when a new piece has no room
 extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
 extern char blocks[PIECES][4][4];       // working copy; rotation changes this
@@ -26,6 +27,9 @@ bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
 bool tryRotate();              // rotate if there is room; false if blocked
 int hardDrop();                // drop until it lands; returns rows fallen
+
+// score.cpp
+void addLineScore(int cleared); // points for 1-4 lines, times level
 
 // render.cpp
 void draw();
