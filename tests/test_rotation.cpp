@@ -24,9 +24,21 @@ static void checkFourTurns(int piece) {
     CHECK(std::memcmp(blocks[b], shapes[b], sizeof blocks[b]) == 0);
 }
 
+static void checkWallTurns(int piece, int side) {
+    placePiece(piece);
+    for (int turn = 0; turn < 4; turn++) {
+        while (canMove(side, 0)) x += side;
+        CHECK(tryRotate());
+        CHECK(canMove(0, 0));
+        CHECK(y == 5);
+    }
+}
+
 int main() {
     for (int piece = 0; piece < PIECES; piece++) {
         checkFourTurns(piece);
+        checkWallTurns(piece, -1);
+        checkWallTurns(piece, 1);
     }
     return report("Xoay khối");
 }
