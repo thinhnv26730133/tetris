@@ -72,6 +72,10 @@ void draw(){
     if (nextB >= 0)
         for (int r = 1; r <= 2; r++)        // every piece fits in rows 1-2
             for (int j = 0; j < 4; j++) side[13 + r] += cell(shapes[nextB][r][j]);
+    side[17] = holdUsed ? "HOLD (used)" : "HOLD";
+    if (holdB >= 0)
+        for (int r = 1; r <= 2; r++)
+            for (int j = 0; j < 4; j++) side[17 + r] += cell(shapes[holdB][r][j]);
 
     // Rows that show a message instead of the board.
     string message[H];
