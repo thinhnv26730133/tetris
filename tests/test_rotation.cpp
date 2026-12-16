@@ -34,9 +34,25 @@ static void checkWallTurns(int piece, int side) {
     }
 }
 
+static void checkBoxedPiece(int piece) {
+    placePiece(piece);
+    for (int row = 1; row < H - 1; row++)
+        for (int col = 1; col < W - 1; col++)
+            board[row][col] = 'X';
+    for (int row = 0; row < 4; row++)
+        for (int col = 0; col < 4; col++)
+            if (blocks[b][row][col] != ' ') board[y + row][x + col] = ' ';
+
+    // Khối vuông vẫn xoay được trong đúng bốn ô đang chiếm.
+    CHECK(tryRotate() == (shapes[b][1][1] == 'O'));
+    CHECK(std::memcmp(blocks[b], shapes[b], sizeof blocks[b]) == 0);
+    CHECK(x == (W - 4) / 2 && y == 5);
+}
+
 int main() {
     for (int piece = 0; piece < PIECES; piece++) {
         checkFourTurns(piece);
+        checkBoxedPiece(piece);
         checkWallTurns(piece, -1);
         checkWallTurns(piece, 1);
     }
