@@ -5,11 +5,12 @@
 
 #define H 20   // board height, including the border
 #define W 15   // board width, including the border
+#define PIECES 7  // number of piece shapes in blocks[]
 
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
-extern char blocks[][4][4];    // piece shapes
+extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
 
 // board.cpp
 void initBoard();

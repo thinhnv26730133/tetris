@@ -7,7 +7,7 @@ int main()
 {
     srand(time(0));
     rawMode(true);
-    x = 5; y = 0; b = rand()%7;
+    x = 5; y = 0; b = rand()%PIECES;
     initBoard();
     while (1){
         boardDelBlock();
@@ -22,7 +22,7 @@ int main()
         else{
             block2Board();
             removeLine();
-            x = 5; y = 0; b = rand()%7;
+            x = 5; y = 0; b = rand()%PIECES;
         }
         block2Board();
         draw();
