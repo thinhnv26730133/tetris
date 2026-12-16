@@ -62,7 +62,7 @@ int nextFromBag(){
 }
 
 bool spawnPiece(){
-    x = 5;
+    x = (W - 4) / 2;  // centre the 4x4 grid
     y = 1;          // row 0 is the border; spawning there overwrote it
     if (nextB < 0) nextB = nextFromBag();
     b = nextB;

@@ -3,8 +3,8 @@
 // Shared game state and functions. Agreed by the whole team:
 // do not rename anything here without telling everyone.
 
-#define H 20   // board height, including the border
-#define W 15   // board width, including the border
+#define H 22   // board height: 20 rows + top and bottom border
+#define W 12   // board width: 10 columns + left and right border
 #define PIECES 7  // number of piece shapes in blocks[]
 
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block.
