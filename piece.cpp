@@ -39,3 +39,14 @@ bool spawnPiece(){
     b = rand() % PIECES;
     return canMove(0, 0);
 }
+
+// Rotate the current piece 90 degrees clockwise inside its 4x4 grid.
+void rotateBlock(){
+    char t[4][4];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            t[j][3-i] = blocks[b][i][j];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            blocks[b][i][j] = t[i][j];
+}
