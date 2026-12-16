@@ -19,7 +19,7 @@ void initBoard();
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // draw the current piece into board
 void boardDelBlock();          // erase the current piece from board
-void removeLine();             // clear full lines
+int removeLine();              // clear full lines; returns how many
 
 // piece.cpp
 bool spawnPiece();             // new random piece at the top; false if no room

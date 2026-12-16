@@ -24,7 +24,10 @@ int main()
         if (canMove(0,1)) y++;
         else{
             block2Board();
-            removeLine();
+            if (removeLine() > 0) {
+                draw();
+                sleepMs(200);
+            }
             if (!spawnPiece()) {
                 gameOver = true;
                 break;
