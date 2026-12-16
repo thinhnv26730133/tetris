@@ -6,7 +6,11 @@
 using namespace std;
 
 static const char *RESET = "\033[0m";
-static const char GHOST = '.';   // marks ghost cells in the view grid
+static const char GHOST = '.';
+
+// Key help printed under the board, in grey.
+static const string CONTROLS =
+    string("\033[90m") + "a/d move  w rotate  s down  space drop  c hold  p pause  q quit" + RESET;   // marks ghost cells in the view grid
 
 // ANSI color for each piece letter. L uses a 256-color orange.
 static const char *colorOf(char c){
@@ -107,8 +111,7 @@ void draw(){
     }
 
     out += "\033[K\n";
-    out += "\033[90ma/d move  w rotate  s down  space drop  c hold  p pause  q quit";
-    out += RESET;
+    out += CONTROLS;
     out += "\033[K\n\033[J";         // erase anything below the frame
 
     cout << out << flush;
@@ -131,8 +134,7 @@ void drawStartScreen(){
         out += "\033[K\n";
     }
     out += "\033[K\n";
-    out += "\033[90ma/d move  w rotate  s down  space drop  c hold  p pause  q quit";
-    out += RESET;
+    out += CONTROLS;
     out += "\033[K\n\033[J";
     cout << out << flush;
 }
