@@ -41,6 +41,31 @@ static string cell(char c){
     return colorOf(c) + glyph + RESET;
 }
 
+// Ham can giua mot dong chu vao ben trong khung ban choi
+static string textRow(string text, bool isPaused){
+    int innerWidth = (W - 2) * 2;
+    if ((int)text.size() > innerWidth) {
+        text = text.substr(0, innerWidth);
+    }
+    int leftSpaces = (innerWidth - (int)text.size()) / 2;
+    int rightSpaces = innerWidth - leftSpaces - (int)text.size();
+
+    string middle = "";
+    for (int i = 0; i < leftSpaces; i++) {
+        middle += " ";
+    }
+    middle += text;
+    for (int i = 0; i < rightSpaces; i++) {
+        middle += " ";
+    }
+
+    // Neu la hop thoai Game Over thi dao nguoc mau nen cho noi bat
+    if (!isPaused) {
+        middle = "\033[7m" + middle + RESET;
+    }
+    return cell('#') + middle + cell('#');
+}
+
 void draw(){
     // Tao mang view tam thoi de chep du lieu tu ban choi goc
     char view[H][W];
