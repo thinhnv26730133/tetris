@@ -1,12 +1,14 @@
 #include "game.h"
 #include "platform.h"
 #include <iostream>
+#include <string>
 
 using namespace std;
 
+// Draw the whole frame into one string and print it in a single write.
+// Moving the cursor home ("\033[H") and overwriting, instead of clearing
+// the screen first, is what stops the flicker.
 void draw(){
-    clearScreen();
-
     // board[] holds only settled blocks; the falling piece is drawn on top.
     char view[H][W];
     for (int i = 0 ; i < H ; i++)
@@ -16,9 +18,15 @@ void draw(){
             for (int j = 0; j < 4; j++)
                 if (blocks[b][i][j] != ' ') view[y+i][x+j] = blocks[b][i][j];
 
-    for (int i = 0 ; i < H ; i++, cout<<endl)
-        for (int j = 0 ; j < W ; j++) cout<<view[i][j];
+    string out = "\033[H";
+    for (int i = 0 ; i < H ; i++) {
+        out.append(view[i], W);
+        out += "\033[K\n";          // erase leftovers to the right
+    }
 
-    if (gameOver)    cout << "GAME OVER   r: restart   q: quit" << endl;
-    else if (paused) cout << "PAUSED      p: resume" << endl;
+    if (gameOver)    out += "GAME OVER   r: restart   q: quit";
+    else if (paused) out += "PAUSED      p: resume";
+    out += "\033[K\n\033[J";         // erase anything below the frame
+
+    cout << out << flush;
 }

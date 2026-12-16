@@ -63,6 +63,7 @@ int main()
     srand(time(0));
     rawMode(true);
     showCursor(false);
+    clearScreen();                   // once; draw() overwrites in place
     loadHighScore();
     resetGame();
     bool quit = false;
