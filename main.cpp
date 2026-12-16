@@ -8,20 +8,22 @@
 static const int TICK_MS = 20;   // how often keys are read and the screen redrawn
 static int fallTimer = 0;        // ms since the piece last fell one row
 bool paused = false;
+bool clearing = false;
 
 // Lock the current piece, clear lines and bring in the next piece.
 static void lockPiece(){
     block2Board();
+    if (markFullRows() > 0) {          // flash the full rows briefly
+        clearing = true;
+        draw();
+        sleepMs(150);
+        clearing = false;
+    }
     int cleared = removeLine();
     addLineScore(cleared);
     if (!spawnPiece()) {
         gameOver = true;
         saveHighScore();
-        return;
-    }
-    if (cleared > 0) {
-        draw();
-        sleepMs(200);
     }
 }
 

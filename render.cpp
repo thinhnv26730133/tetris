@@ -26,6 +26,7 @@ static const char *colorOf(char c){
 static string cell(char c){
     if (c == ' ') return "  ";
     if (c == GHOST) return string("\033[90m") + "::" + RESET;
+    if (c == '=')   return string("\033[97;107m") + "[]" + RESET;  // white flash
     string glyph = (c == '#') ? "##" : "[]";
     return colorOf(c) + glyph + RESET;
 }
@@ -48,7 +49,7 @@ void draw(){
     char view[H][W];
     for (int i = 0 ; i < H ; i++)
         for (int j = 0 ; j < W ; j++) view[i][j] = board[i][j];
-    if (!gameOver) {
+    if (!gameOver && !clearing) {
         // Ghost piece: where the piece would land, drawn first so the real
         // piece covers it when they overlap.
         int drop = 0;

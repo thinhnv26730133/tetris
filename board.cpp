@@ -27,6 +27,22 @@ void initBoard(){
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
+// Paint every full row with '=' so it can flash before it is cleared.
+// Returns how many rows are full. removeLine() still sees them as full.
+int markFullRows(){
+    int full = 0;
+    for (int i = 1; i < H-1; i++){
+        int j;
+        for (j = 1; j < W-1; j++)
+            if (board[i][j] == ' ') break;
+        if (j == W-1){
+            for (j = 1; j < W-1; j++) board[i][j] = '=';
+            full++;
+        }
+    }
+    return full;
+}
+
 // Clear every full row and return how many were cleared.
 int removeLine(){
     int cleared = 0;

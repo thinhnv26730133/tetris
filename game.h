@@ -16,6 +16,7 @@ extern int score, level, lines;  // see score.cpp
 extern int highScore;            // best score, kept in highscore.txt
 extern bool gameOver;           // set when a new piece has no room
 extern bool paused;             // true while the game is paused (main.cpp)
+extern bool clearing;           // true during the line-clear flash (main.cpp)
 extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
 extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 
@@ -23,6 +24,7 @@ extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 void initBoard();
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // lock the current piece into board
+int markFullRows();            // paint full rows with '=' for the flash
 int removeLine();              // clear full lines; returns how many
 
 // piece.cpp
