@@ -15,3 +15,8 @@ void addLineScore(int cleared){
     lines += cleared;
     level = 1 + lines / LINES_PER_LEVEL;
 }
+
+// Drop bonus: 1 point per row for a soft drop, 2 per row for a hard drop.
+void addDropScore(int rows, bool hard){
+    score += rows * (hard ? 2 : 1);
+}
