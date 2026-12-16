@@ -39,3 +39,10 @@ void saveHighScore(){
     std::ofstream f(HIGHSCORE_FILE);
     f << highScore << '\n';
 }
+
+// How long the piece waits before falling one row: 500 ms at level 1,
+// 40 ms faster each level, never faster than 100 ms.
+int fallDelayMs(){
+    int ms = 500 - (level - 1) * 40;
+    return ms < 100 ? 100 : ms;
+}

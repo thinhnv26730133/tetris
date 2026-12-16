@@ -55,7 +55,7 @@ int main()
 
         // Gravity runs on its own timer, so input stays fast.
         fallTimer += TICK_MS;
-        if (fallTimer >= 500) {
+        if (fallTimer >= fallDelayMs()) {
             fallTimer = 0;
             if (canMove(0,1)) y++;
             else lockPiece();
