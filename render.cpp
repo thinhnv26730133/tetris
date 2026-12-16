@@ -5,11 +5,27 @@
 
 using namespace std;
 
+static const char *RESET = "\033[0m";
+
+// ANSI color for each piece letter. L uses a 256-color orange.
+static const char *colorOf(char c){
+    switch (c) {
+        case 'I': return "\033[96m";        // cyan
+        case 'O': return "\033[93m";        // yellow
+        case 'T': return "\033[95m";        // purple
+        case 'S': return "\033[92m";        // green
+        case 'Z': return "\033[91m";        // red
+        case 'J': return "\033[94m";        // blue
+        case 'L': return "\033[38;5;208m";  // orange
+        default:  return "\033[90m";        // grey: border
+    }
+}
+
 // One board cell as 2 characters, so blocks look square in a terminal.
 static string cell(char c){
-    if (c == '#') return "##";
     if (c == ' ') return "  ";
-    return "[]";
+    string glyph = (c == '#') ? "##" : "[]";
+    return colorOf(c) + glyph + RESET;
 }
 
 // Draw the whole frame into one string and print it in a single write.
