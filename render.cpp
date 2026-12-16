@@ -47,6 +47,10 @@ void draw(){
     side[4]  = "LEVEL";  side[5]  = to_string(level);
     side[7]  = "LINES";  side[8]  = to_string(lines);
     side[10] = "BEST";   side[11] = to_string(score > highScore ? score : highScore);
+    side[13] = "NEXT";
+    if (nextB >= 0)
+        for (int r = 1; r <= 2; r++)        // every piece fits in rows 1-2
+            for (int j = 0; j < 4; j++) side[13 + r] += cell(shapes[nextB][r][j]);
 
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
