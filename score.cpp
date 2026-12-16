@@ -31,3 +31,11 @@ void loadHighScore(){
     int v;
     if (f >> v && v > 0) highScore = v;
 }
+
+// If this game beat the best score, remember it and write it to the file.
+void saveHighScore(){
+    if (score <= highScore) return;
+    highScore = score;
+    std::ofstream f(HIGHSCORE_FILE);
+    f << highScore << '\n';
+}

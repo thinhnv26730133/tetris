@@ -35,6 +35,7 @@ int hardDrop();                // drop until it lands; returns rows fallen
 void addLineScore(int cleared); // points for 1-4 lines, times level
 void addDropScore(int rows, bool hard); // 1 point per row soft, 2 per row hard
 void loadHighScore();          // read highscore.txt
+void saveHighScore();          // write highscore.txt if score beat it
 
 // render.cpp
 void draw();

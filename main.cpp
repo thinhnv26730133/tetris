@@ -41,7 +41,9 @@ int main()
         sleepMs(500);
     }
     draw();
+    saveHighScore();
     if (gameOver) std::cout << "GAME OVER" << std::endl;
+    std::cout << "Score: " << score << "  Best: " << highScore << std::endl;
     rawMode(false);
     return 0;
 }
