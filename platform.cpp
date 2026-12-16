@@ -2,6 +2,9 @@
 #include <iostream>
 #include <cstdlib>
 
+// ANSI escape codes work on both platforms (Windows after rawMode(true)).
+void showCursor(bool on) { std::cout << (on ? "\033[?25h" : "\033[?25l") << std::flush; }
+
 #ifdef _WIN32
   #include <windows.h>
 

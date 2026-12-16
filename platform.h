@@ -16,4 +16,5 @@ int readKey();         // next key press, or KEY_NONE if nothing is waiting
 
 void sleepMs(int ms);
 void clearScreen();
+void showCursor(bool on); // hide the blinking cursor while playing
 void rawMode(bool on); // on: read keys without Enter or echo

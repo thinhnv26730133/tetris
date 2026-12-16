@@ -62,6 +62,7 @@ int main()
 {
     srand(time(0));
     rawMode(true);
+    showCursor(false);
     loadHighScore();
     resetGame();
     bool quit = false;
@@ -83,6 +84,7 @@ int main()
     }
     saveHighScore();
     std::cout << "Score: " << score << "  Best: " << highScore << std::endl;
+    showCursor(true);
     rawMode(false);
     return 0;
 }
