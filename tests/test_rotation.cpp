@@ -49,6 +49,13 @@ static void checkBoxedPiece(int piece) {
     CHECK(x == (W - 4) / 2 && y == 5);
 }
 
+static void checkSpawnOrientation() {
+    initBoard();
+    std::memset(blocks, ' ', sizeof blocks);
+    CHECK(spawnPiece());
+    CHECK(std::memcmp(blocks[b], shapes[b], sizeof blocks[b]) == 0);
+}
+
 int main() {
     for (int piece = 0; piece < PIECES; piece++) {
         checkFourTurns(piece);
@@ -56,5 +63,6 @@ int main() {
         checkWallTurns(piece, -1);
         checkWallTurns(piece, 1);
     }
+    checkSpawnOrientation();
     return report("Xoay khối");
 }
