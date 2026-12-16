@@ -24,6 +24,7 @@ extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 
 // board.cpp
 void initBoard();
+bool canPlace(const char shape[4][4], int left, int top);
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // lock the current piece into board
 int markFullRows();            // paint full rows with '=' for the flash

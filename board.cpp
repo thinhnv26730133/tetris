@@ -4,17 +4,21 @@ char board[H][W] = {};
 int x, y, b;
 bool gameOver = false;
 
-bool canMove(int dx, int dy){
+bool canPlace(const char shape[4][4], int left, int top){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ') {
-                int xt = x + j + dx;
-                int yt = y + i + dy;
-                if (xt < 1 || xt >= W-1 || yt >= H-1 ) return false;
+            if (shape[i][j] != ' ') {
+                int xt = left + j;
+                int yt = top + i;
+                if (xt < 1 || xt >= W-1 || yt < 1 || yt >= H-1 ) return false;
                 if (board[yt][xt] != ' ') return false;
             }
     return true;
 }
+bool canMove(int dx, int dy){
+    return canPlace(blocks[b], x + dx, y + dy);
+}
+
 void block2Board(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
