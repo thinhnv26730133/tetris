@@ -21,6 +21,7 @@ int removeLine();
 
 bool spawnPiece();
 void rotateBlock();
+bool tryRotate();
 
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);

@@ -48,3 +48,10 @@ void rotateBlock(){
         for (int j = 0; j < 4; j++)
             blocks[b][i][j] = t[i][j];
 }
+
+bool tryRotate(){
+    rotateBlock();
+    if (canMove(0, 0)) return true;
+    for (int turn = 0; turn < 3; turn++) rotateBlock();
+    return false;
+}
