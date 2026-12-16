@@ -5,6 +5,13 @@
 
 using namespace std;
 
+// One board cell as 2 characters, so blocks look square in a terminal.
+static string cell(char c){
+    if (c == '#') return "##";
+    if (c == ' ') return "  ";
+    return "[]";
+}
+
 // Draw the whole frame into one string and print it in a single write.
 // Moving the cursor home ("\033[H") and overwriting, instead of clearing
 // the screen first, is what stops the flicker.
@@ -20,7 +27,7 @@ void draw(){
 
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
-        out.append(view[i], W);
+        for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
         out += "\033[K\n";          // erase leftovers to the right
     }
 
