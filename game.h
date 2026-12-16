@@ -23,6 +23,7 @@ void removeLine();             // clear full lines
 // piece.cpp
 bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
+bool tryRotate();              // rotate if there is room; false if blocked
 
 // render.cpp
 void draw();

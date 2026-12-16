@@ -50,3 +50,11 @@ void rotateBlock(){
         for (int j = 0; j < 4; j++)
             blocks[b][i][j] = t[i][j];
 }
+
+// Rotate if the rotated piece fits; otherwise undo the rotation.
+bool tryRotate(){
+    rotateBlock();
+    if (canMove(0, 0)) return true;
+    for (int r = 0; r < 3; r++) rotateBlock();  // 3 more turns = back to start
+    return false;
+}
