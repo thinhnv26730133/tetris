@@ -5,11 +5,13 @@
 
 #define H 20   // board height, including the border
 #define W 15   // board width, including the border
+#define PIECES 7  // number of piece shapes in blocks[]
 
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
-extern char blocks[][4][4];    // piece shapes
+extern bool gameOver;           // set when a new piece has no room
+extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
 
 // board.cpp
 void initBoard();
@@ -17,6 +19,9 @@ bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // draw the current piece into board
 void boardDelBlock();          // erase the current piece from board
 void removeLine();             // clear full lines
+
+// piece.cpp
+bool spawnPiece();             // new random piece at the top; false if no room
 
 // render.cpp
 void draw();

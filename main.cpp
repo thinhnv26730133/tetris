@@ -2,14 +2,15 @@
 #include "platform.h"
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
 int main()
 {
     srand(time(0));
     rawMode(true);
-    x = 5; y = 0; b = rand()%7;
     initBoard();
-    while (1){
+    spawnPiece();
+    while (!gameOver){
         boardDelBlock();
         if (kbhit()){
             char c = getch();
@@ -22,12 +23,17 @@ int main()
         else{
             block2Board();
             removeLine();
-            x = 5; y = 0; b = rand()%7;
+            if (!spawnPiece()) {
+                gameOver = true;
+                break;
+            }
         }
         block2Board();
         draw();
         sleepMs(500);
     }
+    draw();
+    if (gameOver) std::cout << "GAME OVER" << std::endl;
     rawMode(false);
     return 0;
 }
