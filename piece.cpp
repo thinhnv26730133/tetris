@@ -33,8 +33,9 @@ char blocks[PIECES][4][4] ={
          {' ',' ',' ',' '}}
 };
 
-void spawnPiece(){
+bool spawnPiece(){
     x = 5;
     y = 1;          // row 0 is the border; spawning there overwrote it
     b = rand() % PIECES;
+    return canMove(0, 0);
 }

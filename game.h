@@ -10,6 +10,7 @@
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
+extern bool gameOver;           // set when a new piece has no room
 extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
 
 // board.cpp
@@ -20,7 +21,7 @@ void boardDelBlock();          // erase the current piece from board
 void removeLine();             // clear full lines
 
 // piece.cpp
-void spawnPiece();             // put a new random piece at the top
+bool spawnPiece();             // new random piece at the top; false if no room
 
 // render.cpp
 void draw();

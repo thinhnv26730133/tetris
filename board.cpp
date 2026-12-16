@@ -3,6 +3,7 @@
 
 char board[H][W] = {};
 int x, y, b;
+bool gameOver = false;
 
 bool canMove(int dx, int dy){
     for (int i = 0; i < 4; i++ )

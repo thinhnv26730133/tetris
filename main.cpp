@@ -2,6 +2,7 @@
 #include "platform.h"
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
 int main()
 {
@@ -9,7 +10,7 @@ int main()
     rawMode(true);
     initBoard();
     spawnPiece();
-    while (1){
+    while (!gameOver){
         boardDelBlock();
         if (kbhit()){
             char c = getch();
@@ -22,12 +23,17 @@ int main()
         else{
             block2Board();
             removeLine();
-            spawnPiece();
+            if (!spawnPiece()) {
+                gameOver = true;
+                break;
+            }
         }
         block2Board();
         draw();
         sleepMs(500);
     }
+    draw();
+    if (gameOver) std::cout << "GAME OVER" << std::endl;
     rawMode(false);
     return 0;
 }
