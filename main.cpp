@@ -5,6 +5,8 @@
 #include <iostream>
 #include <cctype>
 
+static const int TICK_MS = 20;   // how often keys are read and the screen redrawn
+
 // Lock the current piece, clear lines and bring in the next piece.
 static void lockPiece(){
     block2Board();
@@ -40,14 +42,22 @@ int main()
     initBoard();
     spawnPiece();
     bool quit = false;
+    int fallTimer = 0;               // ms since the piece last fell one row
     while (!gameOver && !quit){
-        int c = readKey();
-        if (c != KEY_NONE && !handleKey(c)) quit = true;
+        // Handle every key that arrived since the last tick.
+        for (int c = readKey(); c != KEY_NONE; c = readKey())
+            if (!handleKey(c)) { quit = true; break; }
         if (quit) break;
-        if (canMove(0,1)) y++;
-        else lockPiece();
+
+        // Gravity runs on its own timer, so input stays fast.
+        fallTimer += TICK_MS;
+        if (fallTimer >= 500) {
+            fallTimer = 0;
+            if (canMove(0,1)) y++;
+            else lockPiece();
+        }
         draw();
-        sleepMs(500);
+        sleepMs(TICK_MS);
     }
     draw();
     saveHighScore();
