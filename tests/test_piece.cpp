@@ -17,7 +17,11 @@ static bool insideWalls() {
         }
     return true;
 }
-static void usePiece(int p) { b = p; memcpy(blocks[b], shapes[b], sizeof blocks[b]); }
+static void usePiece(int p) {
+    initBoard();
+    nextB = p;
+    CHECK(spawnPiece());
+}
 
 int main() {
     srand(1);
