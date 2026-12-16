@@ -41,9 +41,17 @@ void draw(){
             for (int j = 0; j < 4; j++)
                 if (blocks[b][i][j] != ' ') view[y+i][x+j] = blocks[b][i][j];
 
+    // Side panel: one line of text per board row.
+    string side[H];
+    side[1]  = "SCORE";  side[2]  = to_string(score);
+    side[4]  = "LEVEL";  side[5]  = to_string(level);
+    side[7]  = "LINES";  side[8]  = to_string(lines);
+    side[10] = "BEST";   side[11] = to_string(score > highScore ? score : highScore);
+
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
         for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
+        out += "   " + side[i];
         out += "\033[K\n";          // erase leftovers to the right
     }
 
