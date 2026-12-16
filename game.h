@@ -7,7 +7,8 @@
 #define W 15   // board width, including the border
 #define PIECES 7  // number of piece shapes in blocks[]
 
-extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
+extern char board[H][W];       // '#' border, ' ' empty, letter = settled block.
+                               // The falling piece is NOT in board; draw() adds it.
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
 extern int nextB;              // index of the piece that comes next
@@ -20,7 +21,7 @@ extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 // board.cpp
 void initBoard();
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
-void block2Board();            // draw the current piece into board
+void block2Board();            // lock the current piece into board
 void boardDelBlock();          // erase the current piece from board
 int removeLine();              // clear full lines; returns how many
 

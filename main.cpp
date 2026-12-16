@@ -12,7 +12,6 @@ int main()
     initBoard();
     spawnPiece();
     while (!gameOver){
-        boardDelBlock();
         if (kbhit()){
             char c = getch();
             if (c == 'a' && canMove(-1,0)) x--;
@@ -24,19 +23,18 @@ int main()
         }
         if (canMove(0,1)) y++;
         else{
-            block2Board();
+            block2Board();          // lock the piece into the board
             int cleared = removeLine();
             addLineScore(cleared);
-            if (cleared > 0) {
-                draw();
-                sleepMs(200);
-            }
             if (!spawnPiece()) {
                 gameOver = true;
                 break;
             }
+            if (cleared > 0) {
+                draw();
+                sleepMs(200);
+            }
         }
-        block2Board();
         draw();
         sleepMs(500);
     }
