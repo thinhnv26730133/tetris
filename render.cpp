@@ -78,12 +78,22 @@ void draw(){
         }
     }
 
+    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES
+    string side[H];
+    side[1] = "SCORE";
+    side[2] = to_string(score);
+    side[4] = "LEVEL";
+    side[5] = to_string(level);
+    side[7] = "LINES";
+    side[8] = to_string(lines);
+
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
         for (int j = 0 ; j < W ; j++) {
             out += cell(view[i][j]);
         }
+        out += "   " + side[i];
         out += "\033[K\n";
     }
     out += "\033[J";
