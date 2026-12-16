@@ -126,11 +126,24 @@ void draw(){
         }
     }
 
-    // Chuan bi noi dung thong bao giua ban choi khi tam dung
+    // Chuan bi noi dung thong bao giua ban choi khi tam dung hoac ket thuc
     string message[H];
     if (paused && !gameOver) {
         message[H / 2 - 1] = "PAUSED";
         message[H / 2 + 1] = "p: tiep tuc";
+    }
+    if (gameOver) {
+        message[H / 2 - 3] = "";
+        message[H / 2 - 2] = "GAME OVER";
+        message[H / 2 - 1] = "";
+        message[H / 2]     = "Diem: " + to_string(score);
+        if (score >= highScore && score > 0) {
+            message[H / 2 + 1] = "Ky luc moi!";
+        } else {
+            message[H / 2 + 1] = "";
+        }
+        message[H / 2 + 2] = "r: choi lai  q: thoat";
+        message[H / 2 + 3] = "";
     }
 
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
@@ -139,6 +152,8 @@ void draw(){
         bool insideBoard = (i > 0 && i < H - 1);
         if (paused && !gameOver && insideBoard) {
             out += textRow(message[i], true);
+        } else if (gameOver && i >= H / 2 - 3 && i <= H / 2 + 3) {
+            out += textRow(message[i], false);
         } else {
             for (int j = 0 ; j < W ; j++) {
                 out += cell(view[i][j]);
