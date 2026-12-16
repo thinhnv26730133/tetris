@@ -1,0 +1,22 @@
+#pragma once
+
+// Shared game state and functions. Agreed by the whole team:
+// do not rename anything here without telling everyone.
+
+#define H 20   // board height, including the border
+#define W 15   // board width, including the border
+
+extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
+extern int x, y;               // top-left of the current piece on the board
+extern int b;                  // index of the current piece in blocks[]
+extern char blocks[][4][4];    // piece shapes
+
+// board.cpp
+void initBoard();
+bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
+void block2Board();            // draw the current piece into board
+void boardDelBlock();          // erase the current piece from board
+void removeLine();             // clear full lines
+
+// render.cpp
+void draw();
