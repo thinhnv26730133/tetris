@@ -65,14 +65,21 @@ int nextFromBag(){
     return bag[bagPos++];
 }
 
+static int orientation = 0;  // spawn, right, reverse, left
+
+static void activatePiece(int piece){
+    b = piece;
+    x = (W - 4) / 2;
+    y = 1;
+    orientation = 0;
+    memcpy(blocks[b], shapes[b], sizeof blocks[b]);
+}
+
 bool spawnPiece(){
-    x = (W - 4) / 2;  // centre the 4x4 grid
-    y = 1;          // row 0 is the border; spawning there overwrote it
     if (nextB < 0) nextB = nextFromBag();
-    b = nextB;
+    activatePiece(nextB);
     nextB = nextFromBag();
     holdUsed = false;
-    memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }
 
@@ -91,6 +98,7 @@ void rotateBlock(){
     char rotated[4][4];
     rotatedShape(rotated);
     memcpy(blocks[b], rotated, sizeof rotated);
+    orientation = (orientation + 1) % 4;
 }
 
 bool tryRotate(){
@@ -100,6 +108,7 @@ bool tryRotate(){
     for (int dx : kicks) {
         if (canPlace(rotated, x + dx, y)) {
             memcpy(blocks[b], rotated, sizeof rotated);
+            orientation = (orientation + 1) % 4;
             x += dx;
             return true;
         }
@@ -124,16 +133,9 @@ bool holdPiece(){
         holdB = old;
         if (!spawnPiece()) return false;
     } else {
-        b = holdB;
+        if (!canPlace(shapes[holdB], (W - 4) / 2, 1)) return false;
+        activatePiece(holdB);
         holdB = old;
-        x = (W - 4) / 2;
-        y = 1;
-        memcpy(blocks[b], shapes[b], sizeof blocks[b]);
-        if (!canMove(0, 0)) {               // no room: undo the swap
-            holdB = b;
-            b = old;
-            return false;
-        }
     }
     holdUsed = true;
     return true;
