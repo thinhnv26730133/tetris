@@ -14,6 +14,7 @@ Console Tetris-style game in C++. Runs on Windows, macOS and Linux.
 | Key | Action |
 |---|---|
 | `a` / `d` | Move left / right |
+| `W` hoặc `↑` | Xoay khối 90 độ theo chiều kim đồng hồ |
 | `x` | Move down |
 | `q` | Quit |
 

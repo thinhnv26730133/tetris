@@ -9,6 +9,7 @@ extern int x, y;
 extern int b;
 extern int score, level, lines;
 extern bool gameOver;
+extern const char shapes[PIECES][4][4];
 extern char blocks[PIECES][4][4];
 extern bool paused;
 extern bool clearing;
@@ -20,6 +21,8 @@ void boardDelBlock();
 int removeLine();
 
 bool spawnPiece();
+void rotateBlock();
+bool tryRotate();
 
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);

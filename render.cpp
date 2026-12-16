@@ -118,7 +118,7 @@ void draw(){
     if (nextB >= 0 && nextB < PIECES) {
         for (int r = 0; r < 4; r++) {
             for (int j = 0; j < 4; j++) {
-                side[14 + r] += cell(blocks[nextB][r][j]);
+                side[14 + r] += cell(shapes[nextB][r][j]);
             }
         }
     }
@@ -162,7 +162,7 @@ void draw(){
 
     // Them dong huong dan phim bam ben duoi ban choi
     out += "\033[K\n";
-    out += "\033[90ma/d: trai/phai  w: xoay  x/s: xuong  space: tha  p: tam dung  q: thoat";
+    out += "\033[90ma/d: trai/phai  W/↑: xoay  x/s: xuong  space: tha  p: tam dung  q: thoat";
     out += RESET;
     out += "\033[K\n\033[J";
 
