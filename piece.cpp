@@ -53,7 +53,7 @@ int nextFromBag(){
 bool spawnPiece(){
     x = 5;
     y = 1;
-    b = rand() % PIECES;
+    b = nextFromBag();
     std::memcpy(blocks[b], shapes[b], sizeof blocks[b]);
     return canMove(0, 0);
 }
