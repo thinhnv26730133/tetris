@@ -12,11 +12,27 @@ static int level = 1;
 static int lines = 0;
 static int highScore = 0;
 
-// Chuyen mot o tren ban choi thanh 2 ky tu de khoi hien thi vuong vuc
+static const char *RESET = "\033[0m";
+
+// Ma mau ANSI rieng cho tung loai khoi (khoi L dung mau cam 256-color)
+static const char *colorOf(char c){
+    switch (c) {
+        case 'I': return "\033[96m";        // xanh lo
+        case 'O': return "\033[93m";        // vang
+        case 'T': return "\033[95m";        // tim
+        case 'S': return "\033[92m";        // xanh la
+        case 'Z': return "\033[91m";        // do
+        case 'J': return "\033[94m";        // xanh duong
+        case 'L': return "\033[38;5;208m";  // cam
+        default:  return "\033[90m";        // xam: khung vien
+    }
+}
+
+// Chuyen mot o tren ban choi thanh 2 ky tu co kem ma mau ANSI
 static string cell(char c){
     if (c == ' ') return "  ";
-    if (c == '#') return "##";
-    return "[]";
+    string glyph = (c == '#') ? "##" : "[]";
+    return colorOf(c) + glyph + RESET;
 }
 
 void draw(){
