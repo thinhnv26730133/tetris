@@ -41,6 +41,7 @@ char blocks[PIECES][4][4];
 // then shuffle again. Every piece shows up once per 7, so no long droughts.
 static int bag[PIECES];
 static int bagPos = PIECES;   // PIECES = bag is empty
+int nextB = -1;               // piece after the current one; -1 = not dealt yet
 
 int nextFromBag(){
     if (bagPos >= PIECES){
@@ -57,7 +58,9 @@ int nextFromBag(){
 bool spawnPiece(){
     x = 5;
     y = 1;          // row 0 is the border; spawning there overwrote it
-    b = nextFromBag();
+    if (nextB < 0) nextB = nextFromBag();
+    b = nextB;
+    nextB = nextFromBag();
     memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }

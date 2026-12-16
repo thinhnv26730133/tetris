@@ -10,6 +10,7 @@
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
+extern int nextB;              // index of the piece that comes next
 extern int score, level, lines;  // see score.cpp
 extern bool gameOver;           // set when a new piece has no room
 extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
