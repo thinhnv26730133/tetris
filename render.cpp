@@ -6,6 +6,7 @@
 using namespace std;
 
 static const char *RESET = "\033[0m";
+static const char GHOST = '.';   // marks ghost cells in the view grid
 
 // ANSI color for each piece letter. L uses a 256-color orange.
 static const char *colorOf(char c){
@@ -24,6 +25,7 @@ static const char *colorOf(char c){
 // One board cell as 2 characters, so blocks look square in a terminal.
 static string cell(char c){
     if (c == ' ') return "  ";
+    if (c == GHOST) return string("\033[90m") + "::" + RESET;
     string glyph = (c == '#') ? "##" : "[]";
     return colorOf(c) + glyph + RESET;
 }
@@ -36,10 +38,18 @@ void draw(){
     char view[H][W];
     for (int i = 0 ; i < H ; i++)
         for (int j = 0 ; j < W ; j++) view[i][j] = board[i][j];
-    if (!gameOver)
+    if (!gameOver) {
+        // Ghost piece: where the piece would land, drawn first so the real
+        // piece covers it when they overlap.
+        int drop = 0;
+        while (canMove(0, drop + 1)) drop++;
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++)
+                if (blocks[b][i][j] != ' ') view[y+drop+i][x+j] = GHOST;
         for (int i = 0; i < 4; i++)
             for (int j = 0; j < 4; j++)
                 if (blocks[b][i][j] != ' ') view[y+i][x+j] = blocks[b][i][j];
+    }
 
     // Side panel: one line of text per board row.
     string side[H];
