@@ -126,11 +126,23 @@ void draw(){
         }
     }
 
+    // Chuan bi noi dung thong bao giua ban choi khi tam dung
+    string message[H];
+    if (paused && !gameOver) {
+        message[H / 2 - 1] = "PAUSED";
+        message[H / 2 + 1] = "p: tiep tuc";
+    }
+
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
-        for (int j = 0 ; j < W ; j++) {
-            out += cell(view[i][j]);
+        bool insideBoard = (i > 0 && i < H - 1);
+        if (paused && !gameOver && insideBoard) {
+            out += textRow(message[i], true);
+        } else {
+            for (int j = 0 ; j < W ; j++) {
+                out += cell(view[i][j]);
+            }
         }
         out += "   " + side[i];
         out += "\033[K\n";
