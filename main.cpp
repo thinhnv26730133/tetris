@@ -6,6 +6,7 @@
 #include <cctype>
 
 static const int TICK_MS = 20;   // how often keys are read and the screen redrawn
+static int fallTimer = 0;        // ms since the piece last fell one row
 
 // Lock the current piece, clear lines and bring in the next piece.
 static void lockPiece(){
@@ -29,7 +30,11 @@ static bool handleKey(int c){
     if ((c == 'd' || c == KEY_RIGHT) && canMove( 1,0)) x++;
     if ((c == 'x' || c == 's' || c == KEY_DOWN) && canMove(0,1)) { y++; addDropScore(1, false); }
     if (c == 'w' || c == KEY_UP) tryRotate();
-    if (c == ' ') addDropScore(hardDrop(), true);
+    if (c == ' ') {
+        addDropScore(hardDrop(), true);
+        lockPiece();          // no waiting for gravity after a hard drop
+        fallTimer = 0;
+    }
     if (c == 'q') return false;
     return true;
 }
@@ -42,7 +47,6 @@ int main()
     initBoard();
     spawnPiece();
     bool quit = false;
-    int fallTimer = 0;               // ms since the piece last fell one row
     while (!gameOver && !quit){
         // Handle every key that arrived since the last tick.
         for (int c = readKey(); c != KEY_NONE; c = readKey())
