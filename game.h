@@ -15,6 +15,7 @@ extern int nextB;              // index of the piece that comes next
 extern int score, level, lines;  // see score.cpp
 extern int highScore;            // best score, kept in highscore.txt
 extern bool gameOver;           // set when a new piece has no room
+extern bool paused;             // true while the game is paused (main.cpp)
 extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
 extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 

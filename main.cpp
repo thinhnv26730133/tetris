@@ -7,6 +7,7 @@
 
 static const int TICK_MS = 20;   // how often keys are read and the screen redrawn
 static int fallTimer = 0;        // ms since the piece last fell one row
+bool paused = false;
 
 // Lock the current piece, clear lines and bring in the next piece.
 static void lockPiece(){
@@ -26,6 +27,9 @@ static void lockPiece(){
 // Apply one key press. Returns false when the player quits.
 static bool handleKey(int c){
     if (c >= 0 && c < 256) c = tolower(c);   // A/D/W work with Caps Lock on
+    if (c == 'q') return false;
+    if (c == 'p') { paused = !paused; return true; }
+    if (paused) return true;                 // ignore moves while paused
     if ((c == 'a' || c == KEY_LEFT)  && canMove(-1,0)) x--;
     if ((c == 'd' || c == KEY_RIGHT) && canMove( 1,0)) x++;
     if ((c == 'x' || c == 's' || c == KEY_DOWN) && canMove(0,1)) { y++; addDropScore(1, false); }
@@ -35,7 +39,6 @@ static bool handleKey(int c){
         lockPiece();          // no waiting for gravity after a hard drop
         fallTimer = 0;
     }
-    if (c == 'q') return false;
     return true;
 }
 
@@ -54,7 +57,7 @@ int main()
         if (quit) break;
 
         // Gravity runs on its own timer, so input stays fast.
-        fallTimer += TICK_MS;
+        if (!paused) fallTimer += TICK_MS;
         if (fallTimer >= fallDelayMs()) {
             fallTimer = 0;
             if (canMove(0,1)) y++;
