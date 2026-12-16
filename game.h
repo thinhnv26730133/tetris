@@ -15,6 +15,7 @@ extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
 extern bool paused;             // true while the game is paused (main.cpp)
 extern bool clearing;           // true during the line-clear flash (main.cpp)
 
+
 // board.cpp
 void initBoard();
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?

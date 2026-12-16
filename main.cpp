@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cctype>
 
+
 static const int TICK_MS = 20;   // how often keys are read and the screen redrawn
 static int fallTimer = 0;        // ms since the piece last fell one row
 bool paused = false;
