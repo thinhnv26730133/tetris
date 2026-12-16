@@ -45,14 +45,26 @@ void showCursor(bool on) { std::cout << (on ? "\033[?25h" : "\033[?25l") << std:
   #include <unistd.h>
   #include <termios.h>
   #include <fcntl.h>
+  #include <csignal>
 
   void sleepMs(int ms) { usleep(ms * 1000); }
   void clearScreen()   { std::cout << "\033[H\033[2J"; }
 
   static struct termios oldt;
+
+  // Ctrl+C: put the terminal back to normal before exiting, otherwise the
+  // shell is left with no echo and no cursor. Only signal-safe calls here.
+  static void onInterrupt(int) {
+      tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+      const char msg[] = "\033[?25h\n";
+      (void)!write(STDOUT_FILENO, msg, sizeof msg - 1);
+      _exit(130);
+  }
+
   void rawMode(bool on) {
       if (on) {
           tcgetattr(STDIN_FILENO, &oldt);
+          signal(SIGINT, onInterrupt);
           struct termios t = oldt;
           t.c_lflag &= ~(ICANON | ECHO);
           tcsetattr(STDIN_FILENO, TCSANOW, &t);
