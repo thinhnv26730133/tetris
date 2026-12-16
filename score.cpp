@@ -28,3 +28,10 @@ void loadHighScore(){
     int v;
     if (f >> v && v > 0) highScore = v;
 }
+
+void saveHighScore(){
+    if (score <= highScore) return;
+    highScore = score;
+    std::ofstream f(HIGHSCORE_FILE);
+    f << highScore << '\n';
+}

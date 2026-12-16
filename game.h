@@ -25,5 +25,6 @@ bool spawnPiece();
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);
 void loadHighScore();   
+void saveHighScore();
 
 void draw();
