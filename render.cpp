@@ -31,6 +31,9 @@ static string cell(char c){
     if (c == ' ') {
         return "  ";
     }
+    if (c == '.') {
+        return string("\033[90m") + ".." + RESET;
+    }
     string glyph = "[]";
     if (c == '#') {
         glyph = "##";
