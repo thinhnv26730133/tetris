@@ -78,19 +78,29 @@ void draw(){
         message[H/2 - 1] = "PAUSED";
         message[H/2 + 1] = "p: resume";
     }
+    if (gameOver) {
+        message[H/2 - 3] = "";
+        message[H/2 - 2] = "GAME OVER";
+        message[H/2 - 1] = "";
+        message[H/2]     = "score " + to_string(score);
+        message[H/2 + 1] = score >= highScore && score > 0 ? "new best!" : "";
+        message[H/2 + 2] = "r: restart  q: quit";
+        message[H/2 + 3] = "";
+    }
 
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
         bool inside = i > 0 && i < H-1;
         if (paused && !gameOver && inside)     // hide the board while paused
             out += textRow(message[i], true);
+        else if (gameOver && i >= H/2 - 3 && i <= H/2 + 3)
+            out += textRow(message[i], false); // box over the final board
         else
             for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
         out += "   " + side[i];
         out += "\033[K\n";          // erase leftovers to the right
     }
 
-    if (gameOver) out += "GAME OVER   r: restart   q: quit";
     out += "\033[K\n";
     out += "\033[90ma/d move  w rotate  s down  space drop  p pause  q quit";
     out += RESET;
