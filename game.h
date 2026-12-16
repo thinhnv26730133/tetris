@@ -29,6 +29,7 @@ bool spawnPiece();             // new random piece at the top; false if no room
 
 // score.cpp
 void addLineScore(int cleared); // points for 1-4 lines, times level
+void addDropScore(int rows, bool hard); // 1 point per row soft, 2 per row hard
 
 // render.cpp
 void draw();
