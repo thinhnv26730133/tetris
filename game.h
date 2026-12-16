@@ -24,6 +24,7 @@ bool spawnPiece();
 
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);
+void setHighScoreFile(const char *path);
 void loadHighScore();   
 void saveHighScore();
 
