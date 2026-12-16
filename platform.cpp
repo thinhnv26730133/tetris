@@ -6,7 +6,7 @@
   #include <windows.h>
 
   void sleepMs(int ms) { Sleep(ms); }
-  void clearScreen()   { system("cls"); }
+  void clearScreen()   { std::cout << "\033[H\033[2J"; }   // ANSI, see rawMode()
   #ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
     #define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004   // missing in old MinGW
   #endif
