@@ -118,7 +118,7 @@ void draw(){
     if (nextB >= 0 && nextB < PIECES) {
         for (int r = 0; r < 4; r++) {
             for (int j = 0; j < 4; j++) {
-                side[14 + r] += cell(blocks[nextB][r][j]);
+                side[14 + r] += cell(shapes[nextB][r][j]);
             }
         }
     }
