@@ -1,8 +1,9 @@
 #include "game.h"
 #include <cstdlib>
+#include <cstring>
 
-// The 7 tetrominoes, one entry each: I, O, T, S, Z, J, L.
-char blocks[PIECES][4][4] ={
+// The 7 tetrominoes in spawn orientation, one entry each: I, O, T, S, Z, J, L.
+const char shapes[PIECES][4][4] ={
         {{' ',' ',' ',' '},
          {'I','I','I','I'},
          {' ',' ',' ',' '},
@@ -33,10 +34,14 @@ char blocks[PIECES][4][4] ={
          {' ',' ',' ',' '}}
 };
 
+// Working copy that rotation changes. Reset from shapes[] on every spawn.
+char blocks[PIECES][4][4];
+
 bool spawnPiece(){
     x = 5;
     y = 1;          // row 0 is the border; spawning there overwrote it
     b = rand() % PIECES;
+    memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }
 

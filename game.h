@@ -11,7 +11,8 @@ extern char board[H][W];       // '#' border, ' ' empty, letter = settled block
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
 extern bool gameOver;           // set when a new piece has no room
-extern char blocks[PIECES][4][4]; // piece shapes: I, O, T, S, Z, J, L
+extern const char shapes[PIECES][4][4]; // pieces in spawn orientation: I, O, T, S, Z, J, L
+extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 
 // board.cpp
 void initBoard();
