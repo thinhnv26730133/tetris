@@ -78,7 +78,7 @@ void draw(){
         }
     }
 
-    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES
+    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES, BEST
     string side[H];
     side[1] = "SCORE";
     side[2] = to_string(score);
@@ -86,6 +86,12 @@ void draw(){
     side[5] = to_string(level);
     side[7] = "LINES";
     side[8] = to_string(lines);
+    side[10] = "BEST";
+    int best = highScore;
+    if (score > highScore) {
+        best = score;
+    }
+    side[11] = to_string(best);
 
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
