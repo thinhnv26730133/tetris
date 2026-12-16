@@ -16,7 +16,11 @@ build/test_%: tests/test_%.cpp tests/check.h $(LOGIC) game.h
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) $< $(LOGIC) -o $@
 
+# Play a short scripted game in a pseudo-terminal (macOS / Linux, needs python3).
+test-terminal: tetris
+	python3 tests/terminal_test.py ./tetris
+
 clean:
 	rm -rf build tetris tetris.exe
 
-.PHONY: test clean
+.PHONY: test test-terminal clean
