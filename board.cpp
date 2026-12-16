@@ -21,12 +21,6 @@ void block2Board(){
             if (blocks[b][i][j] != ' ')
                 board[y+i][x+j] = blocks[b][i][j];
 }
-void boardDelBlock(){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ')
-                board[y+i][x+j] = ' ';
-}
 void initBoard(){
     for (int i = 0 ; i < H ; i++)
         for (int j = 0 ; j < W ; j++)

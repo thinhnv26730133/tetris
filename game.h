@@ -22,7 +22,6 @@ extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 void initBoard();
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // lock the current piece into board
-void boardDelBlock();          // erase the current piece from board
 int removeLine();              // clear full lines; returns how many
 
 // piece.cpp
