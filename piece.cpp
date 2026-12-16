@@ -37,10 +37,27 @@ const char shapes[PIECES][4][4] ={
 // Working copy that rotation changes. Reset from shapes[] on every spawn.
 char blocks[PIECES][4][4];
 
+// 7-bag randomizer: shuffle all 7 pieces, deal them out one by one,
+// then shuffle again. Every piece shows up once per 7, so no long droughts.
+static int bag[PIECES];
+static int bagPos = PIECES;   // PIECES = bag is empty
+
+int nextFromBag(){
+    if (bagPos >= PIECES){
+        for (int i = 0; i < PIECES; i++) bag[i] = i;
+        for (int i = PIECES - 1; i > 0; i--){   // Fisher-Yates shuffle
+            int j = rand() % (i + 1);
+            int t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+        }
+        bagPos = 0;
+    }
+    return bag[bagPos++];
+}
+
 bool spawnPiece(){
     x = 5;
     y = 1;          // row 0 is the border; spawning there overwrote it
-    b = rand() % PIECES;
+    b = nextFromBag();
     memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }
