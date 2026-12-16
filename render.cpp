@@ -30,6 +30,16 @@ static string cell(char c){
     return colorOf(c) + glyph + RESET;
 }
 
+// A board row that shows text instead of cells, centred between the walls.
+static string textRow(const string &text, bool blank){
+    const int inner = (W - 2) * 2;         // 2 characters per cell
+    string t = text.substr(0, inner);
+    int left = (inner - (int)t.size()) / 2;
+    string mid = string(left, ' ') + t + string(inner - left - t.size(), ' ');
+    if (!blank) mid = "\033[7m" + mid + RESET;  // reverse video: stands out over blocks
+    return cell('#') + mid + cell('#');
+}
+
 // Draw the whole frame into one string and print it in a single write.
 // Moving the cursor home ("\033[H") and overwriting, instead of clearing
 // the screen first, is what stops the flicker.
@@ -62,15 +72,25 @@ void draw(){
         for (int r = 1; r <= 2; r++)        // every piece fits in rows 1-2
             for (int j = 0; j < 4; j++) side[13 + r] += cell(shapes[nextB][r][j]);
 
+    // Rows that show a message instead of the board.
+    string message[H];
+    if (paused && !gameOver) {
+        message[H/2 - 1] = "PAUSED";
+        message[H/2 + 1] = "p: resume";
+    }
+
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
-        for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
+        bool inside = i > 0 && i < H-1;
+        if (paused && !gameOver && inside)     // hide the board while paused
+            out += textRow(message[i], true);
+        else
+            for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
         out += "   " + side[i];
         out += "\033[K\n";          // erase leftovers to the right
     }
 
-    if (gameOver)    out += "GAME OVER   r: restart   q: quit";
-    else if (paused) out += "PAUSED      p: resume";
+    if (gameOver) out += "GAME OVER   r: restart   q: quit";
     out += "\033[K\n";
     out += "\033[90ma/d move  w rotate  s down  space drop  p pause  q quit";
     out += RESET;
