@@ -112,12 +112,18 @@ static const Kick standardKicks[4][5] = {
     {{0,0}, {-1,0}, {-1, 1}, {0,-2}, {-1,-2}}
 };
 
+static const Kick lineKicks[4][5] = {
+    {{0,0}, {-2,0}, { 1,0}, {-2, 1}, { 1,-2}},
+    {{0,0}, {-1,0}, { 2,0}, {-1,-2}, { 2, 1}},
+    {{0,0}, { 2,0}, {-1,0}, { 2,-1}, {-1, 2}},
+    {{0,0}, { 1,0}, {-2,0}, { 1, 2}, {-2,-1}}
+};
+
 bool tryRotate(){
     if (b == 1) return true; // O keeps the same four cells.
     char rotated[4][4];
     rotatedShape(rotated);
-    static const Kick lineKicks[5] = {{0,0}, {-1,0}, {1,0}, {-2,0}, {2,0}};
-    const auto &kicks = (b == 0) ? lineKicks : standardKicks[orientation];
+    const auto &kicks = (b == 0) ? lineKicks[orientation] : standardKicks[orientation];
     for (Kick kick : kicks) {
         if (canPlace(rotated, x + kick.dx, y + kick.dy)) {
             memcpy(blocks[b], rotated, sizeof rotated);
