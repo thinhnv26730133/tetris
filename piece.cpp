@@ -76,29 +76,34 @@ bool spawnPiece(){
     return canMove(0, 0);
 }
 
-// Rotate the current piece 90 degrees clockwise inside its 4x4 grid.
-void rotateBlock(){
-    char t[4][4];
-    for (int i = 0; i < 4; i++)
-        for (int j = 0; j < 4; j++)
-            t[j][3-i] = blocks[b][i][j];
-    for (int i = 0; i < 4; i++)
-        for (int j = 0; j < 4; j++)
-            blocks[b][i][j] = t[i][j];
+// I and O rotate about the centre of the 4x4 box. The other pieces
+// occupy its lower-left 3x3 square and pivot on column 1, row 2.
+static void rotatedShape(char result[4][4]){
+    const int size = (b == 0 || b == 1) ? 4 : 3;
+    const int top = 4 - size;
+    memset(result, ' ', sizeof blocks[b]);
+    for (int row = 0; row < size; ++row)
+        for (int col = 0; col < size; ++col)
+            result[top + col][size - 1 - row] = blocks[b][top + row][col];
 }
 
-// Rotate if the rotated piece fits, with wall kicks; otherwise undo it.
+void rotateBlock(){
+    char rotated[4][4];
+    rotatedShape(rotated);
+    memcpy(blocks[b], rotated, sizeof rotated);
+}
+
 bool tryRotate(){
-    rotateBlock();
-    // Wall kick: if the turned piece hits something, try nudging it sideways.
-    // +-2 is needed for the long I piece next to the right wall.
+    char rotated[4][4];
+    rotatedShape(rotated);
     const int kicks[] = {0, -1, 1, -2, 2};
-    for (int k : kicks)
-        if (canMove(k, 0)) {
-            x += k;
+    for (int dx : kicks) {
+        if (canPlace(rotated, x + dx, y)) {
+            memcpy(blocks[b], rotated, sizeof rotated);
+            x += dx;
             return true;
         }
-    for (int r = 0; r < 3; r++) rotateBlock();  // 3 more turns = back to start
+    }
     return false;
 }
 
