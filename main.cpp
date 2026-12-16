@@ -69,6 +69,7 @@ int main()
 {
     srand(time(0));
     rawMode(true);
+    loadHighScore();
     showCursor(false);
     clearScreen();
     loadHighScore();
