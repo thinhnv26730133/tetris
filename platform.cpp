@@ -8,6 +8,21 @@
   void sleepMs(int ms) { Sleep(ms); }
   void clearScreen()   { system("cls"); }
   void rawMode(bool)   {}            // Windows console needs nothing
+
+  int readKey() {
+      if (!_kbhit()) return KEY_NONE;
+      int c = _getch();
+      if (c == 0 || c == 224) {        // arrow keys arrive as 2 codes
+          switch (_getch()) {
+              case 72: return KEY_UP;
+              case 80: return KEY_DOWN;
+              case 75: return KEY_LEFT;
+              case 77: return KEY_RIGHT;
+              default: return KEY_NONE;
+          }
+      }
+      return c;
+  }
 #else
   #include <unistd.h>
   #include <termios.h>
@@ -32,4 +47,22 @@
   static char lastKey;
   bool kbhit() { return read(STDIN_FILENO, &lastKey, 1) == 1; }
   char getch() { return lastKey; }
+
+  int readKey() {
+      unsigned char c;
+      if (read(STDIN_FILENO, &c, 1) != 1) return KEY_NONE;
+      if (c != 27) return c;
+      // Arrow keys arrive as ESC [ A/B/C/D.
+      unsigned char seq[2];
+      if (read(STDIN_FILENO, &seq[0], 1) != 1) return 27;
+      if (read(STDIN_FILENO, &seq[1], 1) != 1) return 27;
+      if (seq[0] != '[') return KEY_NONE;
+      switch (seq[1]) {
+          case 'A': return KEY_UP;
+          case 'B': return KEY_DOWN;
+          case 'C': return KEY_RIGHT;
+          case 'D': return KEY_LEFT;
+          default:  return KEY_NONE;
+      }
+  }
 #endif
