@@ -1,4 +1,5 @@
 #include "game.h"
+#include <cstdlib>
 
 // The 7 tetrominoes, one entry each: I, O, T, S, Z, J, L.
 char blocks[PIECES][4][4] ={
@@ -31,3 +32,9 @@ char blocks[PIECES][4][4] ={
          {'L','L','L',' '},
          {' ',' ',' ',' '}}
 };
+
+void spawnPiece(){
+    x = 5;
+    y = 1;          // row 0 is the border; spawning there overwrote it
+    b = rand() % PIECES;
+}

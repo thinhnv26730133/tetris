@@ -19,5 +19,8 @@ void block2Board();            // draw the current piece into board
 void boardDelBlock();          // erase the current piece from board
 void removeLine();             // clear full lines
 
+// piece.cpp
+void spawnPiece();             // put a new random piece at the top
+
 // render.cpp
 void draw();

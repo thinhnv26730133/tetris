@@ -7,8 +7,8 @@ int main()
 {
     srand(time(0));
     rawMode(true);
-    x = 5; y = 0; b = rand()%PIECES;
     initBoard();
+    spawnPiece();
     while (1){
         boardDelBlock();
         if (kbhit()){
@@ -22,7 +22,7 @@ int main()
         else{
             block2Board();
             removeLine();
-            x = 5; y = 0; b = rand()%PIECES;
+            spawnPiece();
         }
         block2Board();
         draw();
