@@ -18,4 +18,7 @@ void draw(){
 
     for (int i = 0 ; i < H ; i++, cout<<endl)
         for (int j = 0 ; j < W ; j++) cout<<view[i][j];
+
+    if (gameOver)    cout << "GAME OVER   r: restart   q: quit" << endl;
+    else if (paused) cout << "PAUSED      p: resume" << endl;
 }

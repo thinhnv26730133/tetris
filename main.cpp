@@ -16,6 +16,7 @@ static void lockPiece(){
     addLineScore(cleared);
     if (!spawnPiece()) {
         gameOver = true;
+        saveHighScore();
         return;
     }
     if (cleared > 0) {
@@ -39,6 +40,10 @@ static void resetGame(){
 static bool handleKey(int c){
     if (c >= 0 && c < 256) c = tolower(c);   // A/D/W work with Caps Lock on
     if (c == 'q') return false;
+    if (gameOver) {                          // only restart or quit now
+        if (c == 'r') resetGame();
+        return true;
+    }
     if (c == 'p') { paused = !paused; return true; }
     if (paused) return true;                 // ignore moves while paused
     if ((c == 'a' || c == KEY_LEFT)  && canMove(-1,0)) x--;
@@ -60,14 +65,14 @@ int main()
     loadHighScore();
     resetGame();
     bool quit = false;
-    while (!gameOver && !quit){
+    while (!quit){
         // Handle every key that arrived since the last tick.
         for (int c = readKey(); c != KEY_NONE; c = readKey())
             if (!handleKey(c)) { quit = true; break; }
         if (quit) break;
 
         // Gravity runs on its own timer, so input stays fast.
-        if (!paused) fallTimer += TICK_MS;
+        if (!paused && !gameOver) fallTimer += TICK_MS;
         if (fallTimer >= fallDelayMs()) {
             fallTimer = 0;
             if (canMove(0,1)) y++;
@@ -76,9 +81,7 @@ int main()
         draw();
         sleepMs(TICK_MS);
     }
-    draw();
     saveHighScore();
-    if (gameOver) std::cout << "GAME OVER" << std::endl;
     std::cout << "Score: " << score << "  Best: " << highScore << std::endl;
     rawMode(false);
     return 0;
