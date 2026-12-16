@@ -20,6 +20,7 @@ void boardDelBlock();
 int removeLine();
 
 bool spawnPiece();
+void rotateBlock();
 
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);
