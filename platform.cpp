@@ -7,7 +7,22 @@
 
   void sleepMs(int ms) { Sleep(ms); }
   void clearScreen()   { system("cls"); }
-  void rawMode(bool)   {}            // Windows console needs nothing
+  #ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    #define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004   // missing in old MinGW
+  #endif
+
+  // Turn on ANSI escape codes (colors, cursor moves) in the Windows 10+
+  // console. Keys already arrive one by one through _getch().
+  void rawMode(bool on) {
+      static DWORD oldMode = 0;
+      HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+      if (on) {
+          GetConsoleMode(out, &oldMode);
+          SetConsoleMode(out, oldMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+      } else {
+          SetConsoleMode(out, oldMode);
+      }
+  }
 
   int readKey() {
       if (!_kbhit()) return KEY_NONE;
