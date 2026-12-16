@@ -43,6 +43,7 @@ void resetScore();             // score 0, level 1, lines 0
 void addLineScore(int cleared); // points for 1-4 lines, times level
 void addDropScore(int rows, bool hard); // 1 point per row soft, 2 per row hard
 int fallDelayMs();             // gravity delay for the current level
+void setHighScoreFile(const char *path); // default highscore.txt; for tests
 void loadHighScore();          // read highscore.txt
 void saveHighScore();          // write highscore.txt if score beat it
 

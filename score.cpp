@@ -6,7 +6,10 @@ int level = 1;
 int lines = 0;
 int highScore = 0;
 
-static const char *HIGHSCORE_FILE = "highscore.txt";
+static const char *highScoreFile = "highscore.txt";
+
+// Tests point this at a temp file so they never touch the real high score.
+void setHighScoreFile(const char *path){ highScoreFile = path; }
 
 void resetScore(){
     score = 0;
@@ -33,7 +36,7 @@ void addDropScore(int rows, bool hard){
 
 // Read the best score from highscore.txt. A missing or broken file means 0.
 void loadHighScore(){
-    std::ifstream f(HIGHSCORE_FILE);
+    std::ifstream f(highScoreFile);
     int v;
     if (f >> v && v > 0) highScore = v;
 }
@@ -42,7 +45,7 @@ void loadHighScore(){
 void saveHighScore(){
     if (score <= highScore) return;
     highScore = score;
-    std::ofstream f(HIGHSCORE_FILE);
+    std::ofstream f(highScoreFile);
     f << highScore << '\n';
 }
 
