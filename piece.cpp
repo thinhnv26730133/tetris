@@ -101,15 +101,29 @@ void rotateBlock(){
     orientation = (orientation + 1) % 4;
 }
 
+struct Kick { int dx, dy; };
+
+// SRS offsets in board coordinates (positive y points down).
+// Clockwise transitions in order: 0->R, R->2, 2->L, L->0.
+static const Kick standardKicks[4][5] = {
+    {{0,0}, {-1,0}, {-1,-1}, {0,2}, {-1,2}},
+    {{0,0}, { 1,0}, { 1, 1}, {0,-2}, {1,-2}},
+    {{0,0}, { 1,0}, { 1,-1}, {0,2}, { 1,2}},
+    {{0,0}, {-1,0}, {-1, 1}, {0,-2}, {-1,-2}}
+};
+
 bool tryRotate(){
+    if (b == 1) return true; // O keeps the same four cells.
     char rotated[4][4];
     rotatedShape(rotated);
-    const int kicks[] = {0, -1, 1, -2, 2};
-    for (int dx : kicks) {
-        if (canPlace(rotated, x + dx, y)) {
+    static const Kick lineKicks[5] = {{0,0}, {-1,0}, {1,0}, {-2,0}, {2,0}};
+    const auto &kicks = (b == 0) ? lineKicks : standardKicks[orientation];
+    for (Kick kick : kicks) {
+        if (canPlace(rotated, x + kick.dx, y + kick.dy)) {
             memcpy(blocks[b], rotated, sizeof rotated);
             orientation = (orientation + 1) % 4;
-            x += dx;
+            x += kick.dx;
+            y += kick.dy;
             return true;
         }
     }
