@@ -47,6 +47,17 @@ void draw(){
         }
     }
 
+    // Ve khoi dang roi len mang view neu tro choi chua ket thuc
+    if (!gameOver) {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (blocks[b][i][j] != ' ') {
+                    view[y + i][x + j] = blocks[b][i][j];
+                }
+            }
+        }
+    }
+
     // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
