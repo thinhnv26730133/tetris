@@ -5,13 +5,6 @@
 
 using namespace std;
 
-// Khai bao tam cac bien trang thai giao dien cho den khi ghep module
-static int nextB = 0;
-static int score = 0;
-static int level = 1;
-static int lines = 0;
-static int highScore = 0;
-
 static const char *RESET = "\033[0m";
 
 // Ma mau ANSI rieng cho tung loai khoi
@@ -31,6 +24,7 @@ static string cell(char c){
     if (c == ' ') {
         return "  ";
     }
+    if (c == '=') return string("\033[97m") + "[]" + RESET;
     if (c == '.') {
         return string("\033[90m") + ".." + RESET;
     }
@@ -76,9 +70,7 @@ void draw(){
     }
 
     // Tinh toan va ve bong mo (ghost piece) cung khoi dang roi
-    if (!gameOver) {
-        // Xoa khoi hien tai khoi board truoc khi tinh de tranh tu va cham
-        boardDelBlock();
+    if (!gameOver && !clearing) {
         int drop = 0;
         while (canMove(0, drop + 1)) {
             drop++;
@@ -121,7 +113,7 @@ void draw(){
     if (nextB >= 0 && nextB < PIECES) {
         for (int r = 0; r < 4; r++) {
             for (int j = 0; j < 4; j++) {
-                side[14 + r] += cell(blocks[nextB][r][j]);
+                side[14 + r] += cell(shapes[nextB][r][j]);
             }
         }
     }
@@ -169,5 +161,25 @@ void draw(){
     out += RESET;
     out += "\033[K\n\033[J";
 
+    cout << out << flush;
+}
+
+void drawStartScreen(){
+    string message[H];
+    message[H/2 - 3] = "READY?";
+    message[H/2 - 1] = "best " + to_string(highScore);
+    message[H/2 + 1] = "press any key";
+    message[H/2 + 2] = "to start";
+
+    string out = "\033[H";
+    for (int i = 0 ; i < H ; i++) {
+        if (i == 0 || i == H-1)
+            for (int j = 0 ; j < W ; j++) out += cell('#');
+        else
+            out += textRow(message[i], true);
+        out += "\033[K\n";
+    }
+    out += "\033[K\n";
+    out += "\033[K\n\033[J";
     cout << out << flush;
 }
