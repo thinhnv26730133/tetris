@@ -44,7 +44,6 @@ void showCursor(bool on) { std::cout << (on ? "\033[?25h" : "\033[?25l") << std:
 #else
   #include <unistd.h>
   #include <termios.h>
-  #include <fcntl.h>
   #include <csignal>
 
   void sleepMs(int ms) { usleep(ms * 1000); }
@@ -67,8 +66,13 @@ void showCursor(bool on) { std::cout << (on ? "\033[?25h" : "\033[?25l") << std:
           signal(SIGINT, onInterrupt);
           struct termios t = oldt;
           t.c_lflag &= ~(ICANON | ECHO);
+          // VMIN=0, VTIME=0: read() returns at once, with 0 bytes if no key
+          // is waiting. Do NOT use O_NONBLOCK: on a terminal stdin and stdout
+          // share one connection, so it makes screen output non-blocking too
+          // and cout stops for good the first time the terminal is busy.
+          t.c_cc[VMIN] = 0;
+          t.c_cc[VTIME] = 0;
           tcsetattr(STDIN_FILENO, TCSANOW, &t);
-          fcntl(STDIN_FILENO, F_SETFL, O_NONBLOCK);
       } else {
           tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
       }
