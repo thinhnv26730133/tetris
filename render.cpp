@@ -61,6 +61,9 @@ void draw(){
 
     if (gameOver)    out += "GAME OVER   r: restart   q: quit";
     else if (paused) out += "PAUSED      p: resume";
+    out += "\033[K\n";
+    out += "\033[90ma/d move  w rotate  s down  space drop  p pause  q quit";
+    out += RESET;
     out += "\033[K\n\033[J";         // erase anything below the frame
 
     cout << out << flush;
