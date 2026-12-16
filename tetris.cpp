@@ -1,5 +1,36 @@
 #include <iostream>
-#include <conio.h>
+#include <cstdlib>
+#include <ctime>
+
+#ifdef _WIN32
+  #include <conio.h>
+  #include <windows.h>
+  void sleepMs(int ms) { Sleep(ms); }
+  void clearScreen()   { system("cls"); }
+  void rawMode(bool)   {}            // Windows console needs nothing
+#else
+  #include <unistd.h>
+  #include <termios.h>
+  #include <fcntl.h>
+  void sleepMs(int ms) { usleep(ms * 1000); }
+  void clearScreen()   { std::cout << "\033[H\033[2J"; }
+
+  struct termios oldt;
+  void rawMode(bool on) {
+      if (on) {
+          tcgetattr(STDIN_FILENO, &oldt);
+          struct termios t = oldt;
+          t.c_lflag &= ~(ICANON | ECHO);
+          tcsetattr(STDIN_FILENO, TCSANOW, &t);
+          fcntl(STDIN_FILENO, F_SETFL, O_NONBLOCK);
+      } else {
+          tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+      }
+  }
+  char lastKey;
+  bool kbhit() { return read(STDIN_FILENO, &lastKey, 1) == 1; }
+  char getch() { return lastKey; }
+#endif
 
 using namespace std;
 #define H 20
@@ -103,7 +134,7 @@ void initBoard(){
             else board[i][j] = ' ';
 }
 void draw(){
-    system("cls");
+    clearScreen();
 
     for (int i = 0 ; i < H ; i++, cout<<endl)
         for (int j = 0 ; j < W ; j++) cout<<board[i][j];
@@ -119,7 +150,7 @@ void removeLine(){
                     board[ii][jj] = board[ii-1][jj];
             i++;
             draw();
-            _sleep(200);
+            sleepMs(200);
         }
     }
 }
@@ -127,6 +158,7 @@ void removeLine(){
 int main()
 {
     srand(time(0));
+    rawMode(true);
     x = 5; y = 0; b = rand()%7;
     initBoard();
     while (1){
@@ -146,7 +178,8 @@ int main()
         }
         block2Board();
         draw();
-        _sleep(500);
+        sleepMs(500);
     }
+    rawMode(false);
     return 0;
 }
