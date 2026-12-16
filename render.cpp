@@ -47,8 +47,25 @@ void draw(){
         }
     }
 
-    // Ve khoi dang roi len mang view neu tro choi chua ket thuc
+    // Tinh toan va ve bong mo (ghost piece) cung khoi dang roi
     if (!gameOver) {
+        // Xoa khoi hien tai khoi board truoc khi tinh de tranh tu va cham
+        boardDelBlock();
+        int drop = 0;
+        while (canMove(0, drop + 1)) {
+            drop++;
+        }
+
+        // Ve bong mo bang ky tu '.' tai vi tri thap nhat
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (blocks[b][i][j] != ' ') {
+                    view[y + drop + i][x + j] = '.';
+                }
+            }
+        }
+
+        // Ve khoi dang roi de len tren de che bong mo khi trung nhau
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
                 if (blocks[b][i][j] != ' ') {
