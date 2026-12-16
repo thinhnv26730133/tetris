@@ -35,6 +35,21 @@ const char shapes[PIECES][4][4] ={
 
 char blocks[PIECES][4][4];
 
+static int bag[PIECES];
+static int bagPos = PIECES;
+
+int nextFromBag(){
+    if (bagPos >= PIECES){
+        for (int i = 0; i < PIECES; i++) bag[i] = i;
+        for (int i = PIECES - 1; i > 0; i--){
+            int j = rand() % (i + 1);
+            int t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+        }
+        bagPos = 0;
+    }
+    return bag[bagPos++];
+}
+
 bool spawnPiece(){
     x = 5;
     y = 1;
