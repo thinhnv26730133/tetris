@@ -1,7 +1,6 @@
 #include "game.h"
 #include <cstdlib>
 
-// The 7 tetrominoes, one entry each: I, O, T, S, Z, J, L.
 char blocks[PIECES][4][4] ={
         {{' ',' ',' ',' '},
          {'I','I','I','I'},
@@ -35,7 +34,7 @@ char blocks[PIECES][4][4] ={
 
 bool spawnPiece(){
     x = 5;
-    y = 1;          // row 0 is the border; spawning there overwrote it
+    y = 1;
     b = rand() % PIECES;
     return canMove(0, 0);
 }

@@ -33,7 +33,6 @@ void initBoard(){
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
-// Clear every full row and return how many were cleared.
 int removeLine(){
     int cleared = 0;
     for (int i = H-2 ; i > 0 ; i-- ){
@@ -41,13 +40,12 @@ int removeLine(){
         for (j = 1 ; j < W-1 ; j++)
             if (board[i][j] == ' ') break;
         if (j == W-1){
-            // Shift rows 1..i-1 down by one. Row 0 is the border and stays put.
             for (int ii = i ; ii > 1 ; ii--)
                 for (int jj = 1; jj < W-1; jj++)
                     board[ii][jj] = board[ii-1][jj];
             for (int jj = 1; jj < W-1; jj++)
                 board[1][jj] = ' ';
-            i++;  // check the same row again: it now holds the row above
+            i++;
             cleared++;
         }
     }
