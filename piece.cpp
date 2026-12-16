@@ -65,84 +65,40 @@ int nextFromBag(){
     return bag[bagPos++];
 }
 
-static int orientation = 0;  // spawn, right, reverse, left
-
-static void activatePiece(int piece){
-    b = piece;
-    x = (W - 4) / 2;
-    y = 1;
-    orientation = 0;
-    memcpy(blocks[b], shapes[b], sizeof blocks[b]);
-}
-
 bool spawnPiece(){
+    x = (W - 4) / 2;  // centre the 4x4 grid
+    y = 1;          // row 0 is the border; spawning there overwrote it
     if (nextB < 0) nextB = nextFromBag();
-    activatePiece(nextB);
+    b = nextB;
     nextB = nextFromBag();
     holdUsed = false;
+    memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }
 
-// I and O rotate about the centre of the 4x4 box. The other pieces
-// occupy its lower-left 3x3 square and pivot on column 1, row 2.
-static void rotatedShape(char result[4][4], Turn turn){
-    const int size = (b == 0 || b == 1) ? 4 : 3;
-    const int top = 4 - size;
-    memset(result, ' ', sizeof blocks[b]);
-    for (int row = 0; row < size; ++row)
-        for (int col = 0; col < size; ++col) {
-            if (turn == Turn::Clockwise)
-                result[top + col][size - 1 - row] = blocks[b][top + row][col];
-            else
-                result[top + size - 1 - col][row] = blocks[b][top + row][col];
-        }
-}
-
+// Rotate the current piece 90 degrees clockwise inside its 4x4 grid.
 void rotateBlock(){
-    char rotated[4][4];
-    rotatedShape(rotated, Turn::Clockwise);
-    memcpy(blocks[b], rotated, sizeof rotated);
-    orientation = (orientation + 1) % 4;
+    char t[4][4];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            t[j][3-i] = blocks[b][i][j];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            blocks[b][i][j] = t[i][j];
 }
 
-struct Kick { int dx, dy; };
-
-// SRS offsets in board coordinates (positive y points down).
-// Clockwise transitions in order: 0->R, R->2, 2->L, L->0.
-static const Kick standardKicks[4][5] = {
-    {{0,0}, {-1,0}, {-1,-1}, {0,2}, {-1,2}},
-    {{0,0}, { 1,0}, { 1, 1}, {0,-2}, {1,-2}},
-    {{0,0}, { 1,0}, { 1,-1}, {0,2}, { 1,2}},
-    {{0,0}, {-1,0}, {-1, 1}, {0,-2}, {-1,-2}}
-};
-
-static const Kick lineKicks[4][5] = {
-    {{0,0}, {-2,0}, { 1,0}, {-2, 1}, { 1,-2}},
-    {{0,0}, {-1,0}, { 2,0}, {-1,-2}, { 2, 1}},
-    {{0,0}, { 2,0}, {-1,0}, { 2,-1}, {-1, 2}},
-    {{0,0}, { 1,0}, {-2,0}, { 1, 2}, {-2,-1}}
-};
-
-bool tryRotate(Turn turn){
-    if (b == 1) return true; // O keeps the same four cells.
-    char rotated[4][4];
-    rotatedShape(rotated, turn);
-    const int step = (turn == Turn::Clockwise) ? 1 : -1;
-    const int next = (orientation + step + 4) % 4;
-    // Reverse transitions try the negated forward offsets in the same order.
-    const int forward = (turn == Turn::Clockwise) ? orientation : next;
-    const auto &kicks = (b == 0) ? lineKicks[forward] : standardKicks[forward];
-    for (Kick kick : kicks) {
-        const int left = x + step * kick.dx;
-        const int top = y + step * kick.dy;
-        if (canPlace(rotated, left, top)) {
-            memcpy(blocks[b], rotated, sizeof rotated);
-            orientation = next;
-            x = left;
-            y = top;
+// Rotate if the rotated piece fits, with wall kicks; otherwise undo it.
+bool tryRotate(){
+    rotateBlock();
+    // Wall kick: if the turned piece hits something, try nudging it sideways.
+    // +-2 is needed for the long I piece next to the right wall.
+    const int kicks[] = {0, -1, 1, -2, 2};
+    for (int k : kicks)
+        if (canMove(k, 0)) {
+            x += k;
             return true;
         }
-    }
+    for (int r = 0; r < 3; r++) rotateBlock();  // 3 more turns = back to start
     return false;
 }
 
@@ -163,9 +119,16 @@ bool holdPiece(){
         holdB = old;
         if (!spawnPiece()) return false;
     } else {
-        if (!canPlace(shapes[holdB], (W - 4) / 2, 1)) return false;
-        activatePiece(holdB);
+        b = holdB;
         holdB = old;
+        x = (W - 4) / 2;
+        y = 1;
+        memcpy(blocks[b], shapes[b], sizeof blocks[b]);
+        if (!canMove(0, 0)) {               // no room: undo the swap
+            holdB = b;
+            b = old;
+            return false;
+        }
     }
     holdUsed = true;
     return true;

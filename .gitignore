@@ -1,3 +1,5 @@
 tetris
 tetris.exe
 *.o
+highscore.txt
+build/

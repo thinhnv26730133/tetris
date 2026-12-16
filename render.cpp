@@ -6,164 +6,118 @@
 using namespace std;
 
 static const char *RESET = "\033[0m";
+static const char GHOST = '.';
 
-// Ma mau ANSI rieng cho tung loai khoi
+// Key help printed under the board, in grey.
+static const string CONTROLS =
+    string("\033[90m") + "a/d move  w rotate  s down  space drop  c hold  p pause  q quit" + RESET;   // marks ghost cells in the view grid
+
+// ANSI color for each piece letter. L uses a 256-color orange.
 static const char *colorOf(char c){
-    if (c == 'I') return "\033[96m";        // xanh lo
-    if (c == 'O') return "\033[93m";        // vang
-    if (c == 'T') return "\033[95m";        // tim
-    if (c == 'S') return "\033[92m";        // xanh la
-    if (c == 'Z') return "\033[91m";        // do
-    if (c == 'J') return "\033[94m";        // xanh duong
-    if (c == 'L') return "\033[38;5;208m";  // cam
-    return "\033[90m";                      // xam cho khung vien
+    switch (c) {
+        case 'I': return "\033[96m";        // cyan
+        case 'O': return "\033[93m";        // yellow
+        case 'T': return "\033[95m";        // purple
+        case 'S': return "\033[92m";        // green
+        case 'Z': return "\033[91m";        // red
+        case 'J': return "\033[94m";        // blue
+        case 'L': return "\033[38;5;208m";  // orange
+        default:  return "\033[90m";        // grey: border
+    }
 }
 
-// Chuyen mot o tren ban choi thanh 2 ky tu co kem ma mau ANSI
+// One board cell as 2 characters, so blocks look square in a terminal.
 static string cell(char c){
-    if (c == ' ') {
-        return "  ";
-    }
-    if (c == '=') return string("\033[97m") + "[]" + RESET;
-    if (c == '.') {
-        return string("\033[90m") + ".." + RESET;
-    }
-    string glyph = "[]";
-    if (c == '#') {
-        glyph = "##";
-    }
+    if (c == ' ') return "  ";
+    if (c == GHOST) return string("\033[90m") + "::" + RESET;
+    if (c == '=')   return string("\033[97;107m") + "[]" + RESET;  // white flash
+    string glyph = (c == '#') ? "##" : "[]";
     return colorOf(c) + glyph + RESET;
 }
 
-// Ham can giua mot dong chu vao ben trong khung ban choi
-static string textRow(string text, bool isPaused){
-    int innerWidth = (W - 2) * 2;
-    if ((int)text.size() > innerWidth) {
-        text = text.substr(0, innerWidth);
-    }
-    int leftSpaces = (innerWidth - (int)text.size()) / 2;
-    int rightSpaces = innerWidth - leftSpaces - (int)text.size();
-
-    string middle = "";
-    for (int i = 0; i < leftSpaces; i++) {
-        middle += " ";
-    }
-    middle += text;
-    for (int i = 0; i < rightSpaces; i++) {
-        middle += " ";
-    }
-
-    // Neu la hop thoai Game Over thi dao nguoc mau nen cho noi bat
-    if (!isPaused) {
-        middle = "\033[7m" + middle + RESET;
-    }
-    return cell('#') + middle + cell('#');
+// A board row that shows text instead of cells, centred between the walls.
+static string textRow(const string &text, bool blank){
+    const int inner = (W - 2) * 2;         // 2 characters per cell
+    string t = text.substr(0, inner);
+    int left = (inner - (int)t.size()) / 2;
+    string mid = string(left, ' ') + t + string(inner - left - t.size(), ' ');
+    if (!blank) mid = "\033[7m" + mid + RESET;  // reverse video: stands out over blocks
+    return cell('#') + mid + cell('#');
 }
 
+// Draw the whole frame into one string and print it in a single write.
+// Moving the cursor home ("\033[H") and overwriting, instead of clearing
+// the screen first, is what stops the flicker.
 void draw(){
-    // Tao mang view tam thoi de chep du lieu tu ban choi goc
+    // board[] holds only settled blocks; the falling piece is drawn on top.
     char view[H][W];
-    for (int i = 0; i < H; i++) {
-        for (int j = 0; j < W; j++) {
-            view[i][j] = board[i][j];
-        }
-    }
-
-    // Tinh toan va ve bong mo (ghost piece) cung khoi dang roi
+    for (int i = 0 ; i < H ; i++)
+        for (int j = 0 ; j < W ; j++) view[i][j] = board[i][j];
     if (!gameOver && !clearing) {
+        // Ghost piece: where the piece would land, drawn first so the real
+        // piece covers it when they overlap.
         int drop = 0;
-        while (canMove(0, drop + 1)) {
-            drop++;
-        }
-
-        // Ve bong mo bang ky tu '.' tai vi tri thap nhat
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                if (blocks[b][i][j] != ' ') {
-                    view[y + drop + i][x + j] = '.';
-                }
-            }
-        }
-
-        // Ve khoi dang roi de len tren de che bong mo khi trung nhau
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                if (blocks[b][i][j] != ' ') {
-                    view[y + i][x + j] = blocks[b][i][j];
-                }
-            }
-        }
+        while (canMove(0, drop + 1)) drop++;
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++)
+                if (blocks[b][i][j] != ' ') view[y+drop+i][x+j] = GHOST;
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++)
+                if (blocks[b][i][j] != ' ') view[y+i][x+j] = blocks[b][i][j];
     }
 
-    // Tao bang thong tin ben phai gom SCORE, LEVEL, LINES, BEST va NEXT
+    // Side panel: one line of text per board row.
     string side[H];
-    side[1] = "SCORE";
-    side[2] = to_string(score);
-    side[4] = "LEVEL";
-    side[5] = to_string(level);
-    side[7] = "LINES";
-    side[8] = to_string(lines);
-    side[10] = "BEST";
-    int best = highScore;
-    if (score > highScore) {
-        best = score;
-    }
-    side[11] = to_string(best);
+    side[1]  = "SCORE";  side[2]  = to_string(score);
+    side[4]  = "LEVEL";  side[5]  = to_string(level);
+    side[7]  = "LINES";  side[8]  = to_string(lines);
+    side[10] = "BEST";   side[11] = to_string(score > highScore ? score : highScore);
     side[13] = "NEXT";
-    if (nextB >= 0 && nextB < PIECES) {
-        for (int r = 0; r < 4; r++) {
-            for (int j = 0; j < 4; j++) {
-                side[14 + r] += cell(shapes[nextB][r][j]);
-            }
-        }
-    }
+    if (nextB >= 0)
+        for (int r = 1; r <= 2; r++)        // every piece fits in rows 1-2
+            for (int j = 0; j < 4; j++) side[13 + r] += cell(shapes[nextB][r][j]);
+    side[17] = holdUsed ? "HOLD (used)" : "HOLD";
+    if (holdB >= 0)
+        for (int r = 1; r <= 2; r++)
+            for (int j = 0; j < 4; j++) side[17 + r] += cell(shapes[holdB][r][j]);
 
-    // Chuan bi noi dung thong bao giua ban choi khi tam dung hoac ket thuc
+    // Rows that show a message instead of the board.
     string message[H];
     if (paused && !gameOver) {
-        message[H / 2 - 1] = "PAUSED";
-        message[H / 2 + 1] = "p: tiep tuc";
+        message[H/2 - 1] = "PAUSED";
+        message[H/2 + 1] = "p: resume";
     }
     if (gameOver) {
-        message[H / 2 - 3] = "";
-        message[H / 2 - 2] = "GAME OVER";
-        message[H / 2 - 1] = "";
-        message[H / 2]     = "Diem: " + to_string(score);
-        if (score >= highScore && score > 0) {
-            message[H / 2 + 1] = "Ky luc moi!";
-        } else {
-            message[H / 2 + 1] = "";
-        }
-        message[H / 2 + 2] = "r: choi lai  q: thoat";
-        message[H / 2 + 3] = "";
+        message[H/2 - 3] = "";
+        message[H/2 - 2] = "GAME OVER";
+        message[H/2 - 1] = "";
+        message[H/2]     = "score " + to_string(score);
+        message[H/2 + 1] = score >= highScore && score > 0 ? "new best!" : "";
+        message[H/2 + 2] = "r: restart  q: quit";
+        message[H/2 + 3] = "";
     }
 
-    // Gom toan bo khung hinh vao mot chuoi va dung "\033[H" de chong nhap nhay
     string out = "\033[H";
     for (int i = 0 ; i < H ; i++) {
-        bool insideBoard = (i > 0 && i < H - 1);
-        if (paused && !gameOver && insideBoard) {
+        bool inside = i > 0 && i < H-1;
+        if (paused && !gameOver && inside)     // hide the board while paused
             out += textRow(message[i], true);
-        } else if (gameOver && i >= H / 2 - 3 && i <= H / 2 + 3) {
-            out += textRow(message[i], false);
-        } else {
-            for (int j = 0 ; j < W ; j++) {
-                out += cell(view[i][j]);
-            }
-        }
+        else if (gameOver && i >= H/2 - 3 && i <= H/2 + 3)
+            out += textRow(message[i], false); // box over the final board
+        else
+            for (int j = 0 ; j < W ; j++) out += cell(view[i][j]);
         out += "   " + side[i];
-        out += "\033[K\n";
+        out += "\033[K\n";          // erase leftovers to the right
     }
 
-    // Them dong huong dan phim bam ben duoi ban choi
     out += "\033[K\n";
-    out += "\033[90ma/d: trai/phai  w: xoay  x/s: xuong  space: tha  p: tam dung  q: thoat";
-    out += RESET;
-    out += "\033[K\n\033[J";
+    out += CONTROLS;
+    out += "\033[K\n\033[J";         // erase anything below the frame
 
     cout << out << flush;
 }
 
+// Screen shown before the first game: empty field, best score and a prompt.
 void drawStartScreen(){
     string message[H];
     message[H/2 - 3] = "READY?";
@@ -180,6 +134,7 @@ void drawStartScreen(){
         out += "\033[K\n";
     }
     out += "\033[K\n";
+    out += CONTROLS;
     out += "\033[K\n\033[J";
     cout << out << flush;
 }

@@ -3,8 +3,8 @@
 // Shared game state and functions. Agreed by the whole team:
 // do not rename anything here without telling everyone.
 
-#define H 20
-#define W 15
+#define H 22   // board height: 20 rows + top and bottom border
+#define W 12   // board width: 10 columns + left and right border
 #define PIECES 7  // number of piece shapes in blocks[]
 
 extern char board[H][W];       // '#' border, ' ' empty, letter = settled block.
@@ -24,7 +24,6 @@ extern char blocks[PIECES][4][4];       // working copy; rotation changes this
 
 // board.cpp
 void initBoard();
-bool canPlace(const char shape[4][4], int left, int top);
 bool canMove(int dx, int dy);  // can the current piece move by (dx, dy)?
 void block2Board();            // lock the current piece into board
 int markFullRows();            // paint full rows with '=' for the flash
@@ -35,8 +34,7 @@ void resetBag();               // start a new bag and a new next piece
 int nextFromBag();             // next piece from the shuffled 7-bag
 bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
-enum class Turn { Clockwise, Counterclockwise };
-bool tryRotate(Turn turn = Turn::Clockwise);              // rotate if there is room; false if blocked
+bool tryRotate();              // rotate if there is room; false if blocked
 bool holdPiece();              // swap with the held piece, once per piece
 int hardDrop();                // drop until it lands; returns rows fallen
 
