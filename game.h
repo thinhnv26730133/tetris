@@ -12,6 +12,8 @@ extern char board[H][W];       // '#' border, ' ' empty, letter = settled block.
 extern int x, y;               // top-left of the current piece on the board
 extern int b;                  // index of the current piece in blocks[]
 extern int nextB;              // index of the piece that comes next
+extern int holdB;              // piece put aside with hold; -1 = empty
+extern bool holdUsed;          // hold already used for this piece
 extern int score, level, lines;  // see score.cpp
 extern int highScore;            // best score, kept in highscore.txt
 extern bool gameOver;           // set when a new piece has no room
@@ -33,6 +35,7 @@ int nextFromBag();             // next piece from the shuffled 7-bag
 bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
 bool tryRotate();              // rotate if there is room; false if blocked
+bool holdPiece();              // swap with the held piece, once per piece
 int hardDrop();                // drop until it lands; returns rows fallen
 
 // score.cpp

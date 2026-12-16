@@ -42,11 +42,15 @@ char blocks[PIECES][4][4];
 static int bag[PIECES];
 static int bagPos = PIECES;   // PIECES = bag is empty
 int nextB = -1;               // piece after the current one; -1 = not dealt yet
+int holdB = -1;               // piece put aside with hold; -1 = empty
+bool holdUsed = false;        // hold already used for this piece
 
 // Empty the bag and forget the next piece, for a new game.
 void resetBag(){
     bagPos = PIECES;
     nextB = -1;
+    holdB = -1;
+    holdUsed = false;
 }
 
 int nextFromBag(){
@@ -67,6 +71,7 @@ bool spawnPiece(){
     if (nextB < 0) nextB = nextFromBag();
     b = nextB;
     nextB = nextFromBag();
+    holdUsed = false;
     memcpy(blocks[b], shapes[b], sizeof blocks[b]);  // always start unrotated
     return canMove(0, 0);
 }
@@ -102,4 +107,29 @@ int hardDrop(){
     int rows = 0;
     while (canMove(0, 1)) { y++; rows++; }
     return rows;
+}
+
+// Swap the current piece with the held one (or the next piece if the hold
+// is empty). Allowed once per piece, so it cannot be used to stall.
+// Returns false if hold was not possible.
+bool holdPiece(){
+    if (holdUsed) return false;
+    int old = b;
+    if (holdB < 0) {
+        holdB = old;
+        if (!spawnPiece()) return false;
+    } else {
+        b = holdB;
+        holdB = old;
+        x = (W - 4) / 2;
+        y = 1;
+        memcpy(blocks[b], shapes[b], sizeof blocks[b]);
+        if (!canMove(0, 0)) {               // no room: undo the swap
+            holdB = b;
+            b = old;
+            return false;
+        }
+    }
+    holdUsed = true;
+    return true;
 }
