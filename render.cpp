@@ -103,7 +103,7 @@ void draw(){
     }
 
     out += "\033[K\n";
-    out += "\033[90ma/d move  w rotate  s down  space drop  p pause  q quit";
+    out += "\033[90ma/d move  w rotate  s down  space drop  c hold  p pause  q quit";
     out += RESET;
     out += "\033[K\n\033[J";         // erase anything below the frame
 
