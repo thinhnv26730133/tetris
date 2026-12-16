@@ -7,6 +7,7 @@
 extern char board[H][W];
 extern int x, y;
 extern int b;
+extern int nextB;
 extern int score, level, lines;
 extern bool gameOver;
 extern const char shapes[PIECES][4][4];

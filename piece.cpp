@@ -37,6 +37,7 @@ char blocks[PIECES][4][4];
 
 static int bag[PIECES];
 static int bagPos = PIECES;
+int nextB = -1; 
 
 int nextFromBag(){
     if (bagPos >= PIECES){
@@ -53,7 +54,9 @@ int nextFromBag(){
 bool spawnPiece(){
     x = 5;
     y = 1;
-    b = nextFromBag();
+    if (nextB < 0) nextB = nextFromBag();
+    b = nextB;
+    nextB = nextFromBag();
     std::memcpy(blocks[b], shapes[b], sizeof blocks[b]);
     return canMove(0, 0);
 }
