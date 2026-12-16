@@ -51,7 +51,13 @@ void rotateBlock(){
 
 bool tryRotate(){
     rotateBlock();
-    if (canMove(0, 0)) return true;
+    const int offsets[] = {0, -1, 1, -2, 2};
+    for (int offset : offsets) {
+        if (canMove(offset, 0)) {
+            x += offset;
+            return true;
+        }
+    }
     for (int turn = 0; turn < 3; turn++) rotateBlock();
     return false;
 }
