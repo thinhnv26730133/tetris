@@ -35,7 +35,8 @@ void resetBag();               // start a new bag and a new next piece
 int nextFromBag();             // next piece from the shuffled 7-bag
 bool spawnPiece();             // new random piece at the top; false if no room
 void rotateBlock();            // rotate blocks[b] 90 degrees clockwise, no checks
-bool tryRotate();              // rotate if there is room; false if blocked
+enum class Turn { Clockwise, Counterclockwise };
+bool tryRotate(Turn turn = Turn::Clockwise);              // rotate if there is room; false if blocked
 bool holdPiece();              // swap with the held piece, once per piece
 int hardDrop();                // drop until it lands; returns rows fallen
 

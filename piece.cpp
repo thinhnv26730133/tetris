@@ -85,18 +85,22 @@ bool spawnPiece(){
 
 // I and O rotate about the centre of the 4x4 box. The other pieces
 // occupy its lower-left 3x3 square and pivot on column 1, row 2.
-static void rotatedShape(char result[4][4]){
+static void rotatedShape(char result[4][4], Turn turn){
     const int size = (b == 0 || b == 1) ? 4 : 3;
     const int top = 4 - size;
     memset(result, ' ', sizeof blocks[b]);
     for (int row = 0; row < size; ++row)
-        for (int col = 0; col < size; ++col)
-            result[top + col][size - 1 - row] = blocks[b][top + row][col];
+        for (int col = 0; col < size; ++col) {
+            if (turn == Turn::Clockwise)
+                result[top + col][size - 1 - row] = blocks[b][top + row][col];
+            else
+                result[top + size - 1 - col][row] = blocks[b][top + row][col];
+        }
 }
 
 void rotateBlock(){
     char rotated[4][4];
-    rotatedShape(rotated);
+    rotatedShape(rotated, Turn::Clockwise);
     memcpy(blocks[b], rotated, sizeof rotated);
     orientation = (orientation + 1) % 4;
 }
@@ -119,17 +123,23 @@ static const Kick lineKicks[4][5] = {
     {{0,0}, { 1,0}, {-2,0}, { 1, 2}, {-2,-1}}
 };
 
-bool tryRotate(){
+bool tryRotate(Turn turn){
     if (b == 1) return true; // O keeps the same four cells.
     char rotated[4][4];
-    rotatedShape(rotated);
-    const auto &kicks = (b == 0) ? lineKicks[orientation] : standardKicks[orientation];
+    rotatedShape(rotated, turn);
+    const int step = (turn == Turn::Clockwise) ? 1 : -1;
+    const int next = (orientation + step + 4) % 4;
+    // Reverse transitions try the negated forward offsets in the same order.
+    const int forward = (turn == Turn::Clockwise) ? orientation : next;
+    const auto &kicks = (b == 0) ? lineKicks[forward] : standardKicks[forward];
     for (Kick kick : kicks) {
-        if (canPlace(rotated, x + kick.dx, y + kick.dy)) {
+        const int left = x + step * kick.dx;
+        const int top = y + step * kick.dy;
+        if (canPlace(rotated, left, top)) {
             memcpy(blocks[b], rotated, sizeof rotated);
-            orientation = (orientation + 1) % 4;
-            x += kick.dx;
-            y += kick.dy;
+            orientation = next;
+            x = left;
+            y = top;
             return true;
         }
     }
