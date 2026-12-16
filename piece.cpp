@@ -51,10 +51,17 @@ void rotateBlock(){
             blocks[b][i][j] = t[i][j];
 }
 
-// Rotate if the rotated piece fits; otherwise undo the rotation.
+// Rotate if the rotated piece fits, with wall kicks; otherwise undo it.
 bool tryRotate(){
     rotateBlock();
-    if (canMove(0, 0)) return true;
+    // Wall kick: if the turned piece hits something, try nudging it sideways.
+    // +-2 is needed for the long I piece next to the right wall.
+    const int kicks[] = {0, -1, 1, -2, 2};
+    for (int k : kicks)
+        if (canMove(k, 0)) {
+            x += k;
+            return true;
+        }
     for (int r = 0; r < 3; r++) rotateBlock();  // 3 more turns = back to start
     return false;
 }
