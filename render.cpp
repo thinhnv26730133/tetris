@@ -168,3 +168,20 @@ void draw(){
 
     cout << out << flush;
 }
+void drawStartScreen(){
+    string out = "\033[H";
+    for (int i = 0; i < H; i++) {
+        string text = "";
+        if (i == H / 2 - 2) text = "TETRIS";
+        if (i == H / 2) text = "Nhan phim bat ky";
+        if (i == H / 2 + 1) text = "q: thoat";
+        if (i == 0 || i == H - 1) {
+            for (int j = 0; j < W; j++) out += cell('#');
+        } else {
+            out += textRow(text, true);
+        }
+        out += "\033[K\n";
+    }
+    out += "\033[J";
+    cout << out << flush;
+}
