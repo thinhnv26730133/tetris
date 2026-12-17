@@ -5,9 +5,6 @@
 
 using namespace std;
 
-// Khai bao tam cac bien trang thai giao dien cho den khi ghep module
-static int nextB = 0;
-static int highScore = 0;
 
 static const char *RESET = "\033[0m";
 
