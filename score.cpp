@@ -1,8 +1,20 @@
 #include "game.h"
+#include <fstream>
 
 int score = 0;
 int level = 1;
 int lines = 0;
+int highScore = 0;
+
+static const char *highScoreFile = "highscore.txt";
+
+void setHighScoreFile(const char *path){ highScoreFile = path; }
+
+void resetScore(){
+    score = 0;
+    level = 1;
+    lines = 0;
+}
 
 static const int LINES_PER_LEVEL = 10;
 
@@ -17,4 +29,17 @@ void addLineScore(int cleared){
 
 void addDropScore(int rows, bool hard){
     score += rows * (hard ? 2 : 1);
+}
+
+void loadHighScore(){
+    std::ifstream f(highScoreFile);
+    int v;
+    if (f >> v && v > 0) highScore = v;
+}
+
+void saveHighScore(){
+    if (score <= highScore) return;
+    highScore = score;
+    std::ofstream f(highScoreFile);
+    f << highScore << '\n';
 }

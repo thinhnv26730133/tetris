@@ -8,6 +8,7 @@ extern char board[H][W];
 extern int x, y;
 extern int b;
 extern int score, level, lines;
+extern int highScore;
 extern bool gameOver;
 extern const char shapes[PIECES][4][4];
 extern char blocks[PIECES][4][4];
@@ -26,5 +27,8 @@ bool tryRotate();
 
 void addLineScore(int cleared);
 void addDropScore(int rows, bool hard);
+void setHighScoreFile(const char *path);
+void loadHighScore();   
+void saveHighScore();
 
 void draw();
