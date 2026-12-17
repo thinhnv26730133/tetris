@@ -49,14 +49,6 @@ static bool handleKey(int c){
     if ((c == 'd' || c == KEY_RIGHT) && canMove( 1,0)) x++;
     if ((c == 'x' || c == 's' || c == KEY_DOWN) && canMove(0,1)) { y++; addDropScore(1, false); }
     if (c == 'w' || c == KEY_UP) tryRotate();
-    if (c == 'c') {
-        holdPiece();
-        if (!canMove(0, 0)) {
-            gameOver = true;
-            saveHighScore();
-        }
-        fallTimer = 0;
-    }
     if (c == ' ') {
         addDropScore(hardDrop(), true);
         lockPiece();

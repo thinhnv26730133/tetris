@@ -38,8 +38,6 @@ char blocks[PIECES][4][4];
 static int bag[PIECES];
 static int bagPos = PIECES;
 int nextB = -1;
-int holdB = -1;
-bool holdUsed = false;
 
 int nextFromBag(){
     if (bagPos >= PIECES){
@@ -56,7 +54,6 @@ int nextFromBag(){
 void resetBag(){
     bagPos = PIECES;
     nextB = -1;
-    holdB = -1;
 }
 
 bool spawnPiece(){
@@ -66,7 +63,6 @@ bool spawnPiece(){
     b = nextB;
     nextB = nextFromBag();
     std::memcpy(blocks[b], shapes[b], sizeof blocks[b]);
-    holdUsed = false;
     return canMove(0, 0);
 }
 
@@ -100,20 +96,4 @@ int hardDrop(){
         rows++;
     }
     return rows;
-}
-
-void holdPiece(){
-    if (holdUsed) return;
-    if (holdB < 0) {
-        holdB = b;
-        spawnPiece();
-    } else {
-        int t = holdB;
-        holdB = b;
-        b = t;
-        x = 5;
-        y = 1;
-        std::memcpy(blocks[b], shapes[b], sizeof blocks[b]);
-    }
-    holdUsed = true;
 }
