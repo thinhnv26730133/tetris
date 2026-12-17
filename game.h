@@ -22,7 +22,8 @@ void block2Board();
 void boardDelBlock();
 int removeLine();
 
-int nextFromBag();  
+int nextFromBag();
+void resetBag();  
 bool spawnPiece();
 void rotateBlock();
 bool tryRotate();

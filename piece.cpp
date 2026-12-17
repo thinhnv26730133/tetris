@@ -51,6 +51,11 @@ int nextFromBag(){
     return bag[bagPos++];
 }
 
+void resetBag(){
+    bagPos = PIECES;
+    nextB = -1;
+}
+
 bool spawnPiece(){
     x = 5;
     y = 1;
