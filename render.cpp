@@ -160,7 +160,7 @@ void draw(){
 
     // Them dong huong dan phim bam ben duoi ban choi
     out += "\033[K\n";
-    out += "\033[90ma/d: trai/phai  W/↑: xoay  x/s: xuong  space: tha  p: tam dung  q: thoat";
+    out += "\033[90ma/d: trai/phai  w: xoay  x/s: xuong  space: tha  p: tam dung  q: thoat";
     out += RESET;
     out += "\033[K\n\033[J";
 
