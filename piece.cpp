@@ -88,3 +88,12 @@ bool tryRotate(){
     for (int turn = 0; turn < 3; turn++) rotateBlock();
     return false;
 }
+
+int hardDrop(){
+    int rows = 0;
+    while (canMove(0, 1)) {
+        y++;
+        rows++;
+    }
+    return rows;
+}

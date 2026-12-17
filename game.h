@@ -27,6 +27,7 @@ void resetBag();
 bool spawnPiece();
 void rotateBlock();
 bool tryRotate();
+int hardDrop();
 
 void resetScore();
 void addLineScore(int cleared);
