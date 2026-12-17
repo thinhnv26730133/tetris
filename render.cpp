@@ -28,9 +28,6 @@ static string cell(char c){
     if (c == '=') {
         return string("\033[97;107m") + "[]" + RESET;
     }
-    if (c == '.') {
-        return string("\033[90m") + ".." + RESET;
-    }
     string glyph = "[]";
     if (c == '#') {
         glyph = "##";
@@ -72,23 +69,7 @@ void draw(){
         }
     }
 
-    // Tinh toan va ve bong mo (ghost piece) cung khoi dang roi
     if (!gameOver && !clearing) {
-        int drop = 0;
-        while (canMove(0, drop + 1)) {
-            drop++;
-        }
-
-        // Ve bong mo bang ky tu '.' tai vi tri thap nhat
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                if (blocks[b][i][j] != ' ') {
-                    view[y + drop + i][x + j] = '.';
-                }
-            }
-        }
-
-        // Ve khoi dang roi de len tren de che bong mo khi trung nhau
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
                 if (blocks[b][i][j] != ' ') {
