@@ -8,8 +8,6 @@ extern char board[H][W];
 extern int x, y;
 extern int b;
 extern int nextB;
-extern int holdB;
-extern bool holdUsed;
 extern int score, level, lines;
 extern int highScore;
 extern bool gameOver;
@@ -31,7 +29,6 @@ bool spawnPiece();
 void rotateBlock();
 bool tryRotate();
 int hardDrop();
-void holdPiece();
 
 void resetScore();
 void addLineScore(int cleared);
