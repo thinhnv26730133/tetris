@@ -27,6 +27,11 @@ void addLineScore(int cleared){
     level = 1 + lines / LINES_PER_LEVEL;
 }
 
+int fallDelayMs(){
+    int ms = 500 - (level - 1) * 40;
+    return ms < 100 ? 100 : ms;
+}
+
 void addDropScore(int rows, bool hard){
     score += rows * (hard ? 2 : 1);
 }

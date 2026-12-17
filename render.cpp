@@ -5,9 +5,6 @@
 
 using namespace std;
 
-// Khai bao tam cac bien trang thai giao dien cho den khi ghep module
-static int nextB = 0;
-static int highScore = 0;
 
 static const char *RESET = "\033[0m";
 
@@ -27,6 +24,9 @@ static const char *colorOf(char c){
 static string cell(char c){
     if (c == ' ') {
         return "  ";
+    }
+    if (c == '=') {
+        return string("\033[97;107m") + "[]" + RESET;
     }
     if (c == '.') {
         return string("\033[90m") + ".." + RESET;
@@ -166,5 +166,22 @@ void draw(){
     out += RESET;
     out += "\033[K\n\033[J";
 
+    cout << out << flush;
+}
+void drawStartScreen(){
+    string out = "\033[H";
+    for (int i = 0; i < H; i++) {
+        string text = "";
+        if (i == H / 2 - 2) text = "TETRIS";
+        if (i == H / 2) text = "Nhan phim bat ky";
+        if (i == H / 2 + 1) text = "q: thoat";
+        if (i == 0 || i == H - 1) {
+            for (int j = 0; j < W; j++) out += cell('#');
+        } else {
+            out += textRow(text, true);
+        }
+        out += "\033[K\n";
+    }
+    out += "\033[J";
     cout << out << flush;
 }

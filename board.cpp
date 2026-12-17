@@ -33,6 +33,20 @@ void initBoard(){
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
+int markFullRows(){
+    int count = 0;
+    for (int i = 1; i < H-1; i++) {
+        int j;
+        for (j = 1; j < W-1; j++)
+            if (board[i][j] == ' ') break;
+        if (j == W-1) {
+            for (j = 1; j < W-1; j++) board[i][j] = '=';
+            count++;
+        }
+    }
+    return count;
+}
+
 int removeLine(){
     int cleared = 0;
     for (int i = H-2 ; i > 0 ; i-- ){
