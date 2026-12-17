@@ -25,6 +25,9 @@ static string cell(char c){
     if (c == ' ') {
         return "  ";
     }
+    if (c == '=') {
+        return string("\033[97;107m") + "[]" + RESET;
+    }
     if (c == '.') {
         return string("\033[90m") + ".." + RESET;
     }

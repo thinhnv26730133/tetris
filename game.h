@@ -22,6 +22,7 @@ void initBoard();
 bool canMove(int dx, int dy);
 void block2Board();
 void boardDelBlock();
+int markFullRows();
 int removeLine();
 
 int nextFromBag();
