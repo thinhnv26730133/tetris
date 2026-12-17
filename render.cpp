@@ -73,9 +73,7 @@ void draw(){
     }
 
     // Tinh toan va ve bong mo (ghost piece) cung khoi dang roi
-    if (!gameOver) {
-        // Xoa khoi hien tai khoi board truoc khi tinh de tranh tu va cham
-        boardDelBlock();
+    if (!gameOver && !clearing) {
         int drop = 0;
         while (canMove(0, drop + 1)) {
             drop++;
