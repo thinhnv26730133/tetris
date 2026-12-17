@@ -27,7 +27,9 @@ bool spawnPiece();
 void rotateBlock();
 bool tryRotate();
 
+void resetScore();
 void addLineScore(int cleared);
+int fallDelayMs();
 void addDropScore(int rows, bool hard);
 void setHighScoreFile(const char *path);
 void loadHighScore();   
